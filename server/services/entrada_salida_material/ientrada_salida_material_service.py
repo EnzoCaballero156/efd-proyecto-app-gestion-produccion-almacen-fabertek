@@ -5,5 +5,5 @@ class IEntradaSalidaMaterialService(ABC):
         pass
     
     @abstractmethod
-    def actualizar_historial(self, empleado_id, material_id, estado):
+    def actualizar_historial(self, area_actual_id, area_siguiente_id, material_id):
         pass
