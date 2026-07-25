@@ -4,15 +4,19 @@ class IMaterialService(ABC):
     @abstractmethod
     def obtener_material_por_id(self, id):
         pass
+
+    @abstractmethod
+    def material_existe_por_id(self, id):
+        pass
     
     @abstractmethod
-    def registrar_material(self, area, tipo, cantidad, estado):
+    def registrar_material(self, area_id, tipo, cantidad, estado):
         pass
 
     @abstractmethod
-    def enviar_material(self, proceso_actual, siguiente_proceso, material_a_enviar, cantidad):
+    def enviar_material(self, area_actual_id, area_siguiente_id, material_id, cantidad):
         pass
 
     @abstractmethod
-    def actualizar_estado_material(self, area, material, estado):
+    def actualizar_estado_material(self, area_id, material_id, estado):
         pass

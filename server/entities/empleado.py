@@ -1,9 +1,9 @@
-from utils.misc import db, get_uuid
+from utils.misc import db
 
 class Empleado(db.Model):
     __tablename__ = "empleados"
 
-    id = db.Column(db.String(32), primary_key=True, default=get_uuid)
+    id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(70), nullable=False)
     apellido = db.Column(db.String(70), nullable=False)
     email = db.Column(db.Text, unique=True, nullable=False)
@@ -14,9 +14,9 @@ class Empleado(db.Model):
 class EmpleadoDetalle(db.Model):
     __tablename__ = "empleado_detalle"
 
-    id = db.Column(db.String(32), primary_key=True, default=get_uuid)
-    empleado_id = db.Column(db.String(32), db.ForeignKey('empleados.id'), unique=True, nullable=False)
-    area_id = db.Column(db.String(32), db.ForeignKey('areas.id'), nullable=False)
+    id = db.Column(db.Integer, primary_key=True)
+    empleado_id = db.Column(db.Integer, db.ForeignKey('empleados.id'), unique=True, nullable=False)
+    area_id = db.Column(db.Integer, db.ForeignKey('areas.id'), nullable=False)
 
     empleado = db.relationship("Empleado", back_populates="detalle")
     area = db.relationship("Area", back_populates="empleado")

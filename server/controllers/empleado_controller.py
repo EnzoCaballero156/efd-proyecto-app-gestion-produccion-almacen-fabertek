@@ -19,12 +19,12 @@ def obtener_empleados():
         "area": empleado.detalle.area.nombre
     } for empleado in empleados])
 
-@empleado_bp.get('/id/<id>')
+@empleado_bp.get('/id/<int:id>')
 def obtener_empleado_por_id(id):
-    empleado = empleado_service.obtener_empleado_por_id(id)
-
-    if empleado is None:
+    if not empleado_service.empleado_existe_por_id(id):
         return jsonify({"error": "Empleado no existe."}), 404
+    
+    empleado = empleado_service.obtener_empleado_por_id(id)
     
     return jsonify({
         "id": empleado.id,
@@ -35,12 +35,12 @@ def obtener_empleado_por_id(id):
         "area": empleado.detalle.area.nombre
     })
 
-@empleado_bp.get('/area/<area_id>')
+@empleado_bp.get('/area/<int:area_id>')
 def obtener_empleado_por_area_id(area_id):
-    empleado = empleado_service.obtener_empleado_por_area_id(area_id)
-
-    if empleado is None:
+    if not empleado_service.empleado_existe_por_area_id(area_id):
         return jsonify({"error": "Empleado no existe."}), 404
+
+    empleado = empleado_service.obtener_empleado_por_area_id(area_id)
     
     return jsonify({
         "id": empleado.id,

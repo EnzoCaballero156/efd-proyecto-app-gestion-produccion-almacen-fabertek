@@ -2,4 +2,6 @@ from ..base.irepository import IRepository
 from abc import abstractmethod
 
 class IMaterialRepository(IRepository):
-    pass
+    @abstractmethod
+    def get_by_tipo(self, tipo):
+        pass

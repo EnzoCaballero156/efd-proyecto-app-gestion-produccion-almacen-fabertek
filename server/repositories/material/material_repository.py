@@ -9,6 +9,9 @@ class MaterialRepository(IMaterialRepository):
     def get_by_id(self, id):
         return Material.query.filter_by(id=id).first()
 
+    def get_by_tipo(self, tipo):
+        return Material.query.filter_by(tipo=tipo).first()
+
     def delete(self, data):
         db.session.delete(data)
         return True

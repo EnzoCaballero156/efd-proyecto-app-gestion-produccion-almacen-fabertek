@@ -3,5 +3,5 @@ from abc import abstractmethod
 
 class IEntradaSalidaMaterialRepository(IRepository):
     @abstractmethod
-    def get_by_area_and_tipo_material(self, area, tipo_material):
+    def get_by_area_id_and_material_id(self, area_id, material_id):
         pass

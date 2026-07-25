@@ -9,8 +9,8 @@ class EntradaSalidaMaterialRepository(IEntradaSalidaMaterialRepository):
     def get_by_id(self, id):
         return EntradaSalidaMaterial.query.filter_by(id=id).first()
 
-    def get_by_area_and_tipo_material(self, area, tipo_material):
-        return EntradaSalidaMaterial.query.filter_by(area=area, tipo_material=tipo_material).first()
+    def get_by_area_id_and_material_id(self, area_id, material_id):
+        return EntradaSalidaMaterial.query.filter_by(area_id=area_id, material_id=material_id).first()
 
     def delete(self, data):
         db.session.delete(data)

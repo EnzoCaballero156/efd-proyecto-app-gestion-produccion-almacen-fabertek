@@ -13,7 +13,3 @@ class IEmpleadoRepository(IRepository):
     @abstractmethod
     def get_by_email(self, email):
         pass
-
-    @abstractmethod
-    def exists_by_email(self, email):
-        pass

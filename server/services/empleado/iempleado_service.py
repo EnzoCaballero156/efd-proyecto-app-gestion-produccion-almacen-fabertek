@@ -14,5 +14,9 @@ class IEmpleadoService(ABC):
         pass
 
     @abstractmethod
+    def empleado_existe_por_id(self, id):
+        pass
+
+    @abstractmethod
     def empleado_existe_por_email(self, email):
         pass

@@ -1,13 +1,13 @@
-from utils.misc import db, get_uuid
+from utils.misc import db
 from datetime import datetime, timezone
 
 class InventarioArea(db.Model):
     __tablename__ = "inventario_area"
 
-    id = db.Column(db.String(32), primary_key=True, default=get_uuid)
+    id = db.Column(db.Integer, primary_key=True)
 
-    area_id = db.Column(db.String(32), db.ForeignKey("areas.id"), nullable=False)
-    material_id = db.Column(db.String(32), db.ForeignKey("materiales.id"), nullable=False)
+    area_id = db.Column(db.Integer, db.ForeignKey("areas.id"), nullable=False)
+    material_id = db.Column(db.Integer, db.ForeignKey("materiales.id"), nullable=False)
     
     estado = db.Column(db.String(20))
     cantidad = db.Column(db.Integer, default=0)

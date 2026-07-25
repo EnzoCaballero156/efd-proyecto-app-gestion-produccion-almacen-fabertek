@@ -13,6 +13,12 @@ class EmpleadoService(IEmpleadoService):
 
     def obtener_empleado_por_area_id(self, area_id):
         return self.empleado_repository.get_by_area_id(area_id)
+
+    def empleado_existe_por_id(self, id):
+        return self.empleado_repository.get_by_id(id) is not None
     
     def empleado_existe_por_email(self, email):
-        return self.empleado_repository.exists_by_email(email)
+        return self.empleado_repository.get_by_email(email) is not None
+
+    def empleado_existe_por_area_id(self, area_id):
+        return self.empleado_repository.get_by_area_id(area_id) is not None

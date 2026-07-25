@@ -1,11 +1,13 @@
 from flask import Blueprint, request, jsonify, session
 from repositories.empleado.empleado_repository import EmpleadoRepository
+from services.empleado.empleado_service import EmpleadoService
 from services.auth.auth_service import AuthService
 from utils.misc import bcrypt
 
 auth_bp = Blueprint('auth_bp', __name__)
 
 empleado_repository = EmpleadoRepository()
+empleado_service = EmpleadoService(empleado_repository)
 auth_service = AuthService(empleado_repository)
 
 @auth_bp.get('/@me')
@@ -21,10 +23,11 @@ def get_current_session():
     if user_id is None:
         return jsonify({"error": "No autorizado."}), 401
     
-    user = auth_service.cargar_sesion_actual(user_id)
-    if not user:
+    if not empleado_service.empleado_existe_por_id(user_id):
         session.pop("user_id", None)
         return jsonify({"error": "No autorizado."}), 401
+
+    user = auth_service.cargar_sesion_actual(user_id)
 
     return jsonify({
         'id': user.id,
@@ -51,9 +54,12 @@ def iniciar_sesion():
             "email": "admin@admin.xyz"
         })
 
+    if not empleado_service.empleado_existe_por_email(email):
+        return jsonify({"error": "No autorizado."}), 401
+
     usuario = auth_service.iniciar_sesion(email)
 
-    if usuario is None or not bcrypt.check_password_hash(usuario.password, password):
+    if not bcrypt.check_password_hash(usuario.password, password):
         return jsonify({"error": "No autorizado."}), 401
 
     create_session(usuario.id)

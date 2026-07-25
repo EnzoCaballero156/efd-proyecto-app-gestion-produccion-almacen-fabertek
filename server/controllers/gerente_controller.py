@@ -26,7 +26,7 @@ def registrar_empleado():
     if not nombre or not apellido or not email or not password or not area:
         return jsonify({"error": "No autorizado."}), 401
     
-    if empleado_repository.exists_by_email(email):
+    if empleado_service.empleado_existe_por_email(email):
         return jsonify({"error": "El email ya está en uso."}), 401
     
     hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
@@ -41,12 +41,12 @@ def registrar_empleado():
         'password': password
     }) 
 
-@gerente_bp.put('/empleado/editar/<id>')
+@gerente_bp.put('/empleado/editar/<int:id>')
 def editar_empleado_por_id(id):
-    empleado = empleado_service.obtener_empleado_por_id(id)
-    if empleado is None:
+    if not empleado_service.empleado_existe_por_id(id):
         return jsonify({"error": "Empleado no existe."}), 404
     
+    empleado = empleado_service.obtener_empleado_por_id(id)
     nombre = request.json['nombre'] or empleado.nombre
     apellido = request.json['apellido'] or empleado.apellido
     password = request.json['password']
@@ -54,7 +54,7 @@ def editar_empleado_por_id(id):
     if not password:
         empleado_editado = gerente_service.editar_empleado_por_id(id, nombre, apellido, empleado.password)
     else:
-        new_hashed_password = bcrypt.generate_password_hash(password)
+        new_hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
         empleado_editado = gerente_service.editar_empleado_por_id(id, nombre, apellido, new_hashed_password)
 
     return jsonify({
@@ -66,10 +66,9 @@ def editar_empleado_por_id(id):
         'password': empleado_editado.password
     })
 
-@gerente_bp.delete('/empleado/eliminar/<id>')
+@gerente_bp.delete('/empleado/eliminar/<int:id>')
 def eliminar_empleado_por_id(id):
-    empleado_existe = empleado_service.obtener_empleado_por_id(id) is not None
-    if not empleado_existe:
+    if not empleado_service.empleado_existe_por_id(id):
         return jsonify({"error": "Empleado no existe."}), 404
     
     gerente_service.eliminar_empleado_por_id(id)

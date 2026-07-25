@@ -18,9 +18,6 @@ class EmpleadoRepository(IEmpleadoRepository):
 
     def get_by_email(self, email):
         return Empleado.query.filter_by(email=email).first()
-    
-    def exists_by_email(self, email):
-        return Empleado.query.filter_by(email=email).first() is not None
 
     def delete(self, data):
         db.session.delete(data)

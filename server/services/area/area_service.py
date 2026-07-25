@@ -13,3 +13,9 @@ class AreaService(IAreaService):
 
     def obtener_area_por_nombre(self, nombre):
         return self.area_repository.get_by_nombre(nombre)
+
+    def area_existe_por_id(self, id):
+        return self.area_repository.get_by_id(id) is not None
+    
+    def area_existe_por_nombre(self, nombre):
+        return self.area_repository.get_by_nombre(nombre) is not None

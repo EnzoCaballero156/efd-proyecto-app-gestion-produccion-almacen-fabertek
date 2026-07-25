@@ -18,28 +18,33 @@ class EntradaSalidaMaterialService(IEntradaSalidaMaterialService):
         self.area_repository = area_repository
         self.material_repository = material_repository
 
-    def registrar_historial(self, area, tipo_material):
-        registro_historial = EntradaSalidaMaterial(area=area, tipo_material=tipo_material)
-        self.entrada_salida_material_repository.save(registro_historial)
-        db.session.commit()
-        return True
+    def registrar_historial(self, area_id, material_id):
+        try:
+            area = self.area_repository.get_by_id(area_id)
+            material = self.material_repository.get_by_id(material_id)
+            registro_historial = EntradaSalidaMaterial(area=area, material=material)
+            self.entrada_salida_material_repository.save(registro_historial)
+            db.session.commit()
+            return True
+        except Exception as e:
+            db.session.rollback()
+            return False
     
-    def actualizar_historial(self, proceso_actual, siguiente_proceso, material_id):
-        area_actual = self.area_repository.get_by_nombre(proceso_actual)
-        area_siguiente = self.area_repository.get_by_nombre(siguiente_proceso)
-        if not area_actual or not area_siguiente:
-            return False
-        
-        material = self.material_repository.get_by_id(material_id)
-        if not material:
-            return False
-        
-        historial_actual = self.entrada_salida_material_repository.get_by_area_and_tipo_material(area_actual.nombre, material.tipo)
-        historial_actual.salida_material = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M:%S")
-        self.entrada_salida_material_repository.save(historial_actual)
+    def actualizar_historial(self, area_actual_id, area_siguiente_id, material_id):
+        try:
+            area_actual = self.area_repository.get_by_id(area_actual_id)
+            area_siguiente = self.area_repository.get_by_id(area_siguiente_id)
+            material = self.material_repository.get_by_id(material_id)
+            
+            historial_actual = self.entrada_salida_material_repository.get_by_area_id_and_material_id(area_actual.id, material.id)
+            historial_actual.salida_material = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M:%S")
+            self.entrada_salida_material_repository.save(historial_actual)
 
-        nuevo_historial = EntradaSalidaMaterial(area=area_siguiente.nombre, tipo_material=material.tipo)
-        self.entrada_salida_material_repository.save(nuevo_historial)
-        db.session.commit()
-        
-        return True
+            nuevo_historial = EntradaSalidaMaterial(area=area_siguiente, material=material)
+            self.entrada_salida_material_repository.save(nuevo_historial)
+            db.session.commit()
+            
+            return True
+        except Exception as e:
+            db.session.rollback()
+            return False
