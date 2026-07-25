@@ -43,7 +43,6 @@ class EntradaSalidaMaterialService(IEntradaSalidaMaterialService):
             nuevo_historial = EntradaSalidaMaterial(area=area_siguiente, material=material)
             self.entrada_salida_material_repository.save(nuevo_historial)
             db.session.commit()
-            
             return True
         except Exception as e:
             db.session.rollback()
