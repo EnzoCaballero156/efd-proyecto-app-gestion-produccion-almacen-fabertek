@@ -3,7 +3,7 @@ import Login from "./pages/auth/Login";
 import Dashboard from "./pages/admin/Dashboard";
 import AdminLayout from "./layouts/AdminLayout";
 import { useSession } from "./context/SessionContext";
-import ProtectedRoute from "../utils/ProtectedRoute";
+import ProtectedRoute from "./utils/ProtectedRoute";
 import { useEffect, useState } from "react";
 
 const App = () => {

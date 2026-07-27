@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom"
-import { useSession } from "../src/context/SessionContext"
+import { useSession } from "../context/SessionContext.jsx"
 
 const ProtectedRoute = ({ permiso, redirect }) => {
     const { cargando } = useSession()

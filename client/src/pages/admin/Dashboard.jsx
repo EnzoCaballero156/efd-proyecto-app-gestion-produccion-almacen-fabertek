@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import Navbar from "../../components/Navbar"
 import ResumenGeneralCard from "../../components/ResumenGeneralCard.jsx"
-import { useSession } from "../../context/SessionContext.jsx"
 import httpClient from "../../httpClient.js"
 
 const Dashboard = () => {
