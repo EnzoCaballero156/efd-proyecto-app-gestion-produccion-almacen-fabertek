@@ -24,6 +24,15 @@ entrada_salida_material_service = EntradaSalidaMaterialService(
 area_service = AreaService(area_repository)
 inventario_area_service = InventarioAreaService(inventario_area_repository)
 
+@material_bp.get('/')
+def obtener_materiales():
+    materiales = material_service.obtener_materiales()
+
+    return jsonify([{
+        "id": material.id,
+        "tipo": material.tipo
+    } for material in materiales])
+
 @material_bp.post('/registrar')
 def registrar_material():
     area_id = request.json['areaID']

@@ -2,6 +2,10 @@ from abc import ABC, abstractmethod
 
 class IMaterialService(ABC):
     @abstractmethod
+    def obtener_materiales(self):
+        pass
+
+    @abstractmethod
     def obtener_material_por_id(self, id):
         pass
 

@@ -19,6 +19,9 @@ class MaterialService(IMaterialService):
         self.inventario_area_repository = inventario_area_repository
         self.area_repository = area_repository
 
+    def obtener_materiales(self):
+        return self.material_repository.get_all()
+
     def obtener_material_por_id(self, id):
         return self.material_repository.get_by_id(id)
 

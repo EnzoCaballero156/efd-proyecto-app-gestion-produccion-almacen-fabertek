@@ -47,6 +47,8 @@ def iniciar_sesion():
     email = request.json['email']
     password = request.json['password']
 
+    print(email, password)
+
     if auth_service.es_admin(email, password):
         create_session("admin")
         return jsonify({
