@@ -1,4 +1,5 @@
 from flask import Blueprint, jsonify
+
 from repositories.empleado.empleado_repository import EmpleadoRepository
 from services.empleado.empleado_service import EmpleadoService
 
@@ -16,7 +17,10 @@ def obtener_empleados():
         "apellido": empleado.apellido,
         "email": empleado.email,
         "password": empleado.password,
-        "area": empleado.detalle.area.nombre
+        'area': {
+            'id': empleado.detalle.area.id,
+            'nombre': empleado.detalle.area.nombre
+        }
     } for empleado in empleados])
 
 @empleado_bp.get('/id/<int:id>')
@@ -27,12 +31,15 @@ def obtener_empleado_por_id(id):
     empleado = empleado_service.obtener_empleado_por_id(id)
     
     return jsonify({
-        "id": empleado.id,
-        "nombre": empleado.nombre,
-        "apellido": empleado.apellido,
-        "email": empleado.email,
-        "password": empleado.password,
-        "area": empleado.detalle.area.nombre
+        'id': empleado.id,
+        'nombre': empleado.nombre,
+        'apellido': empleado.apellido,
+        'email': empleado.email,
+        'password': empleado.password,
+        'area': {
+            'id': empleado.detalle.area.id,
+            'nombre': empleado.detalle.area.nombre
+        }
     })
 
 @empleado_bp.get('/area/<int:area_id>')
@@ -43,10 +50,13 @@ def obtener_empleado_por_area_id(area_id):
     empleado = empleado_service.obtener_empleado_por_area_id(area_id)
     
     return jsonify({
-        "id": empleado.id,
-        "nombre": empleado.nombre,
-        "apellido": empleado.apellido,
-        "email": empleado.email,
-        "password": empleado.password,
-        "area": empleado.detalle.area.nombre
+        'id': empleado.id,
+        'nombre': empleado.nombre,
+        'apellido': empleado.apellido,
+        'email': empleado.email,
+        'password': empleado.password,
+        'area': {
+            'id': empleado.detalle.area.id,
+            'nombre': empleado.detalle.area.nombre
+        }
     })

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react"
-import Navbar from "../../components/Navbar"
+import Navbar from "../../components/Navbar.jsx"
 import ResumenGeneralCard from "../../components/ResumenGeneralCard.jsx"
 import httpClient from "../../httpClient.js"
 
-const Dashboard = () => {
+const DashboardPage = () => {
     const [materiales, setMateriales] = useState([])
 
     useEffect(() => {
@@ -19,7 +19,7 @@ const Dashboard = () => {
     }, [])
 
     return (
-        <div className="dashboard">
+        <div className="dashboard-page">
             <h1>Bienvenido, Administrador</h1>
             <p>Resumen general de la planta</p>
             <hr />
@@ -45,4 +45,4 @@ const Dashboard = () => {
     )
 }
 
-export default Dashboard
+export default DashboardPage

@@ -15,7 +15,12 @@ const Navbar = () => {
     return (
         <nav className="navbar">
             <h1>Fabertek</h1>
-            <a href="/dashboard">Dashboard</a>
+            <a href="/admin/dashboard">Dashboard</a>
+            <button type="button">Áreas</button>
+            <a href="/admin/usuarios">Usuarios</a>
+            <a href="/admin/reportes">Reportes</a>
+            <a href="/admin/alertas">Alertas</a>
+            <a href="/admin/perfil">Perfil</a>
             <button onClick={logOut}>
                 Cerrar sesión
             </button>

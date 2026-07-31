@@ -13,9 +13,6 @@ class GerenteService(IGerenteService):
     def registrar_empleado(self, nombre, apellido, email, password, area):
         try:
             area_a_asignar = self.area_repository.get_by_nombre(area)
-            if not area_a_asignar:
-                area_a_asignar = Area(nombre=area)
-                self.area_repository.save(area_a_asignar)
             nuevo_empleado = Empleado(nombre=nombre, apellido=apellido, email=email, password=password)
             nuevo_empleado.detalle = EmpleadoDetalle(area=area_a_asignar)
             self.empleado_repository.save(nuevo_empleado)

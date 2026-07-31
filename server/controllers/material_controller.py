@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 
 from repositories.material.material_repository import MaterialRepository
 from repositories.entrada_salida_material.entrada_salida_material_repository import EntradaSalidaMaterialRepository
@@ -16,6 +16,7 @@ material_repository = MaterialRepository()
 entrada_salida_material_repository = EntradaSalidaMaterialRepository()
 inventario_area_repository = InventarioAreaRepository()
 area_repository = AreaRepository()
+
 
 material_service = MaterialService(material_repository, inventario_area_repository, area_repository)
 entrada_salida_material_service = EntradaSalidaMaterialService(

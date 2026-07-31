@@ -18,10 +18,10 @@ const Login = () => {
             });
             const data = response.data
             if (data.id === "admin") {
-                navigate('/admin/dashboard')
+                window.location.href = '/admin/dashboard'
                 return;
             }
-            navigate('/home')
+            window.location.href = '/home'
         } catch (error) {
             alert("Credenciales incorrectas.");
         }
@@ -44,7 +44,7 @@ const Login = () => {
                     <label>Acepto los <a href="/">Términos y condiciones</a></label>
                 </div>
                 <div className="auth-button">   
-                    <button type="submit">Iniciar sesión</button>
+                    <button type="submit" disabled={!aceptaTerminos}>Iniciar sesión</button>
                 </div>
             </form>
         </div>

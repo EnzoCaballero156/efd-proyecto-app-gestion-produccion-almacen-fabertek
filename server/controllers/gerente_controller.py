@@ -36,9 +36,12 @@ def registrar_empleado():
         'id': nuevo_empleado.id,
         'nombre': nuevo_empleado.nombre,
         'apellido': nuevo_empleado.apellido,
-        'area': nuevo_empleado.detalle.area.nombre,
         'email': nuevo_empleado.email,
-        'password': password
+        'password': nuevo_empleado.password,
+        'area': {
+            'id': nuevo_empleado.detalle.area.id,
+            'nombre': nuevo_empleado.detalle.area.nombre
+        }
     }) 
 
 @gerente_bp.put('/empleado/editar/<int:id>')
@@ -61,9 +64,12 @@ def editar_empleado_por_id(id):
         'id': empleado_editado.id,
         'nombre': empleado_editado.nombre,
         'apellido': empleado_editado.apellido,
-        'area': empleado_editado.detalle.area.nombre,
         'email': empleado_editado.email,
-        'password': empleado_editado.password
+        'password': empleado_editado.password,
+        'area': {
+            'id': empleado_editado.detalle.area.id,
+            'nombre': empleado_editado.detalle.area.nombre
+        }
     })
 
 @gerente_bp.delete('/empleado/eliminar/<int:id>')

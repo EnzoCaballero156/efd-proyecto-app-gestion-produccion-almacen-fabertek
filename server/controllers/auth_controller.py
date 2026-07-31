@@ -33,8 +33,11 @@ def get_current_session():
         'id': user.id,
         'nombre': user.nombre,
         'apellido': user.apellido,
-        'area': user.detalle.area.nombre,
-        'email': user.email
+        'email': user.email,
+        'area': {
+            'id': user.detalle.area.id,
+            'nombre': user.detalle.area.nombre
+        }
     })
 
 def create_session(user_id):
@@ -67,11 +70,14 @@ def iniciar_sesion():
     create_session(usuario.id)
 
     return jsonify({
-        "id": usuario.id,
-        "nombre": usuario.nombre,
-        "apellido": usuario.apellido,
-        "area": usuario.detalle.area.nombre,
-        "email": usuario.email
+        'id': usuario.id,
+        'nombre': usuario.nombre,
+        'apellido': usuario.apellido,
+        'email': usuario.email,
+        'area': {
+            'id': usuario.detalle.area.id,
+            'nombre': usuario.detalle.area.nombre
+        }
     })
 
 @auth_bp.post('/logout')

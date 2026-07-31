@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
-import { Outlet, useNavigate } from "react-router-dom";
-import { useSession } from "../context/SessionContext";
+import { Outlet } from "react-router-dom";
 
 const AdminLayout = () => {
     return (

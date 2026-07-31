@@ -1,0 +1,26 @@
+from flask import Blueprint, request, jsonify
+
+from repositories.inventario.inventario_area_repository import InventarioAreaRepository
+from repositories.area.area_repository import AreaRepository
+
+from services.area.area_service import AreaService
+from services.inventario.inventario_area_service import InventarioAreaService
+
+inventario_area_repository = InventarioAreaRepository()
+area_repository = AreaRepository()
+area_service = AreaService(area_repository)
+inventario_area_service = InventarioAreaService(inventario_area_repository)
+
+inventario_bp = Blueprint('inventario_bp', __name__)
+
+@inventario_bp.get('/area/<int:area_id>')
+def obtener_inventario_por_area_id(area_id):
+    if not area_id:
+        return jsonify({"error", "No autorizado."}), 401
+    inventario = inventario_area_service.obtener_inventario_por_area(area_id)
+
+    return jsonify([{
+        "tipoMaterial": registro.material.tipo,
+        "estado": registro.estado,
+        "cantidad": registro.cantidad
+    } for registro in inventario])
