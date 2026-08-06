@@ -17,7 +17,6 @@ const RegistrarMaterialPage = () => {
                 cantidad: cantidad,
                 estado: "En espera"
             }) 
-            alert(response.data)
         } catch (error) {
             console.log("error")
         }

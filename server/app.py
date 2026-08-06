@@ -3,7 +3,7 @@ from flask_cors import CORS
 
 from utils.builder import AppBuilder
 from utils.seed import seed_areas
-from utils.misc import db, bcrypt
+from utils.misc import db, bcrypt, jwt
 
 from config import DevelopmentConfig
 
@@ -25,10 +25,11 @@ app = (
         .build()
 )
 
-bcrypt.init_app(app)
 CORS(app, supports_credentials=True)
 server_session = Session(app)
+bcrypt.init_app(app)
 db.init_app(app)
+jwt.init_app(app)
 
 with app.app_context():
     db.create_all()

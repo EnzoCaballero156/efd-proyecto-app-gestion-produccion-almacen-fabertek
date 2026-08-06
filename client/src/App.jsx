@@ -19,7 +19,7 @@ const App = () => {
         <Route element={<ProtectedRoute permiso={user?.id !== "admin"} redirect="/"/>}>
           <Route element={<UserLayout/>}>
             <Route path="/home" element={<MainPage />} />
-            <Route element={<ProtectedRoute permiso={user?.area.nombre === "Almacén"} redirect="/home"/>}>
+            <Route element={<ProtectedRoute permiso={user?.id !== "admin" && user?.area.nombre === "Almacén"} redirect="/home"/>}>
               <Route path="/registrar-material" element={<RegistrarMaterialPage/>}/>
             </Route>
           </Route>
