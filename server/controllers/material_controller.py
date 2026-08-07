@@ -36,10 +36,11 @@ def obtener_materiales():
 
 @material_bp.post('/registrar')
 def registrar_material():
-    area_id = request.json['areaID']
-    tipo_material = request.json['tipoMaterial']
-    cantidad = request.json['cantidad']
-    estado = request.json['estado']
+    data = request.get_json()
+    area_id = data.get('areaID')
+    tipo_material = data.get('tipoMaterial')
+    cantidad = data.get('cantidad')
+    estado = data.get('estado')
     
     if not area_id or not tipo_material or not cantidad or not estado:
         return jsonify({"error": "No autorizado."}), 401
@@ -61,27 +62,38 @@ def registrar_material():
         "estado": estado
     })
 
-@material_bp.post('/enviar-a/<int:area_siguiente_id>')
-def enviar_material(area_siguiente_id):
-    area_actual_id = request.json['areaActualID']
-    material_id = request.json['materialID']
-    cantidad = request.json['cantidad']
+@material_bp.post('/enviar/siguiente-proceso')
+def enviar_material():
+    data = request.get_json()
+    area_actual_id = data.get('areaActualID')
+    material_id = data.get('materialID')
+    cantidad = data.get('cantidad')
 
-    if not area_actual_id or not area_siguiente_id or not material_id or not cantidad:
+    if not area_actual_id or not material_id or not cantidad:
         return jsonify({"error": "No autorizado."}), 401
 
-    if not area_service.area_existe_por_id(area_actual_id) or not area_service.area_existe_por_id(area_siguiente_id):
-        return jsonify({"error": "Área/áreas no existen."}), 404
+    if not area_service.area_existe_por_id(area_actual_id):
+        return jsonify({"error": "Área no encontrada."}), 404
 
     if not material_service.material_existe_por_id(material_id):
-        return jsonify({"error": "Material no existe."}), 404
-    
-    inventario_actual = material_service.enviar_material(area_actual_id, area_siguiente_id, material_id, cantidad)
+        return jsonify({"error": "Material no encontrado."}), 404
+
+    area_actual = area_service.obtener_area_por_id(area_actual_id)
+
+    destinos = {
+        "Almacén": "Habilitado",
+        "Habilitado": "Producción",
+        "Producción": "Pintado",
+        "Pintado": "Despacho"
+    }
+
+    area_destino = area_service.obtener_area_por_nombre(destinos[area_actual.nombre])
+    inventario_actual = material_service.enviar_material(area_actual_id, area_destino.id, material_id, cantidad)
 
     if not inventario_actual:
         return jsonify({"error": "No se pudo realizar la operación."}), 401
     
-    entrada_salida_material_service.actualizar_historial(area_actual_id, area_siguiente_id, material_id)
+    entrada_salida_material_service.actualizar_historial(area_actual_id, area_destino.id, material_id)
 
     return jsonify({
         "tipoMaterial": inventario_actual.material.tipo,

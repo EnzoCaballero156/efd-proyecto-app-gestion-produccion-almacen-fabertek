@@ -28,7 +28,7 @@ const MainPage = () => {
                     <button>Actualizar estado</button>
                 )}
                 {user && user.area.nombre !== "Despacho" && (
-                    <button>Enviar al siguiente proceso</button>
+                    <a href="/enviar-material">Enviar al siguiente proceso</a>
                 )}
                 <button>Consultar historial</button>
             </div>
