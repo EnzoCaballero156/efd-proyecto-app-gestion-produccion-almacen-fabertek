@@ -10,13 +10,14 @@ from services.entrada_salida_material.entrada_salida_material_service import Ent
 from services.area.area_service import AreaService
 from services.inventario.inventario_area_service import InventarioAreaService
 
+from flask_jwt_extended import jwt_required
+
 material_bp = Blueprint('material_bp', __name__)
 
 material_repository = MaterialRepository()
 entrada_salida_material_repository = EntradaSalidaMaterialRepository()
 inventario_area_repository = InventarioAreaRepository()
 area_repository = AreaRepository()
-
 
 material_service = MaterialService(material_repository, inventario_area_repository, area_repository)
 entrada_salida_material_service = EntradaSalidaMaterialService(
@@ -35,6 +36,7 @@ def obtener_materiales():
     } for material in materiales])
 
 @material_bp.post('/registrar')
+@jwt_required()
 def registrar_material():
     data = request.get_json()
     area_id = data.get('areaID')
@@ -63,6 +65,7 @@ def registrar_material():
     })
 
 @material_bp.post('/enviar/siguiente-proceso')
+@jwt_required()
 def enviar_material():
     data = request.get_json()
     area_actual_id = data.get('areaActualID')
@@ -102,6 +105,7 @@ def enviar_material():
     })
 
 @material_bp.put('/actualizar-estado/<int:material_id>')
+@jwt_required()
 def actualizar_estado_material(material_id):
     area_id = request.json['areaID']
     estado = request.json['estado']

@@ -1,8 +1,9 @@
-from flask import Blueprint, request, jsonify, session
+from flask import Blueprint, request, jsonify
 from repositories.empleado.empleado_repository import EmpleadoRepository
 from services.empleado.empleado_service import EmpleadoService
 from services.auth.auth_service import AuthService
 from utils.misc import bcrypt
+from flask_jwt_extended import jwt_required, get_jwt_identity, create_access_token
 
 auth_bp = Blueprint('auth_bp', __name__)
 
@@ -11,8 +12,9 @@ empleado_service = EmpleadoService(empleado_repository)
 auth_service = AuthService(empleado_repository)
 
 @auth_bp.get('/@me')
+@jwt_required()
 def get_current_session():
-    user_id = session.get("user_id")
+    user_id = get_jwt_identity()
 
     if user_id == "admin":
         return jsonify({
@@ -24,7 +26,6 @@ def get_current_session():
         return jsonify({"error": "No autorizado."}), 401
     
     if not empleado_service.empleado_existe_por_id(user_id):
-        session.pop("user_id", None)
         return jsonify({"error": "No autorizado."}), 401
 
     user = auth_service.cargar_sesion_actual(user_id)
@@ -40,11 +41,6 @@ def get_current_session():
         }
     })
 
-def create_session(user_id):
-    session['user_id'] = user_id
-    session.permanent = True
-    session.modified = True
-
 @auth_bp.post('/login')
 def iniciar_sesion():
     email = request.json['email']
@@ -53,11 +49,8 @@ def iniciar_sesion():
     print(email, password)
 
     if auth_service.es_admin(email, password):
-        create_session("admin")
-        return jsonify({
-            "id": "admin",
-            "email": "admin@admin.xyz"
-        })
+        access_token = create_access_token(identity="admin")
+        return jsonify({"token": access_token})
 
     if not empleado_service.empleado_existe_por_email(email):
         return jsonify({"error": "No autorizado."}), 401
@@ -67,20 +60,6 @@ def iniciar_sesion():
     if not bcrypt.check_password_hash(usuario.password, password):
         return jsonify({"error": "No autorizado."}), 401
 
-    create_session(usuario.id)
+    access_token = create_access_token(identity=str(usuario.id))
 
-    return jsonify({
-        'id': usuario.id,
-        'nombre': usuario.nombre,
-        'apellido': usuario.apellido,
-        'email': usuario.email,
-        'area': {
-            'id': usuario.detalle.area.id,
-            'nombre': usuario.detalle.area.nombre
-        }
-    })
-
-@auth_bp.post('/logout')
-def logout():
-    session.pop('user_id', None)
-    return jsonify({'mensaje': 'Sesión cerrada.'})
+    return jsonify({"token": access_token})

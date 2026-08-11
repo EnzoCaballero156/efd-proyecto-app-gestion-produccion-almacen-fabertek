@@ -6,6 +6,8 @@ from repositories.area.area_repository import AreaRepository
 from services.area.area_service import AreaService
 from services.inventario.inventario_area_service import InventarioAreaService
 
+from flask_jwt_extended import jwt_required
+
 inventario_area_repository = InventarioAreaRepository()
 area_repository = AreaRepository()
 area_service = AreaService(area_repository)
@@ -14,6 +16,7 @@ inventario_area_service = InventarioAreaService(inventario_area_repository)
 inventario_bp = Blueprint('inventario_bp', __name__)
 
 @inventario_bp.get('/area/<int:area_id>')
+@jwt_required()
 def obtener_inventario_por_area_id(area_id):
     if not area_id:
         return jsonify({"error", "No autorizado."}), 401

@@ -7,6 +7,7 @@ from services.gerente.gerente_service import GerenteService
 from services.empleado.empleado_service import EmpleadoService
 
 from utils.misc import bcrypt
+from flask_jwt_extended import jwt_required, get_jwt_identity
 
 gerente_bp = Blueprint('gerente_bp', __name__)
 
@@ -16,6 +17,7 @@ gerente_service = GerenteService(empleado_repository, area_repository)
 empleado_service = EmpleadoService(empleado_repository)
 
 @gerente_bp.post('/registrar-empleado')
+@jwt_required()
 def registrar_empleado():
     nombre = request.json['nombre']
     apellido = request.json['apellido']
@@ -45,6 +47,7 @@ def registrar_empleado():
     }) 
 
 @gerente_bp.put('/empleado/editar/<int:id>')
+@jwt_required()
 def editar_empleado_por_id(id):
     if not empleado_service.empleado_existe_por_id(id):
         return jsonify({"error": "Empleado no existe."}), 404
@@ -73,6 +76,7 @@ def editar_empleado_por_id(id):
     })
 
 @gerente_bp.delete('/empleado/eliminar/<int:id>')
+@jwt_required()
 def eliminar_empleado_por_id(id):
     if not empleado_service.empleado_existe_por_id(id):
         return jsonify({"error": "Empleado no existe."}), 404
