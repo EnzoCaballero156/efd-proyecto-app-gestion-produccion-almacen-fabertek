@@ -5,17 +5,27 @@ import httpClient from "../../httpClient.js"
 
 const DashboardPage = () => {
     const [materiales, setMateriales] = useState([])
+    const [inventarios, setInventarios] = useState([])
+
+    const cargarMateriales = () => {
+        try {
+            const response = await httpClient.get('http://localhost:5000/api/material/')
+            setMateriales(response.data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const cargarInventarios = () => {
+        try {
+            const response = await httpClient.get('http://localhost:5000/api/inventario/')
+            setInventarios(response.data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     useEffect(() => {
-        try {
-            const fetchData = async () => {
-                const response = await httpClient.get('http://localhost:5000/api/material')
-                setMateriales(response.data)
-            }
-            fetchData()
-        } catch (error) {
-            console.log("Error al cargar.")
-        }
     }, [])
 
     return (

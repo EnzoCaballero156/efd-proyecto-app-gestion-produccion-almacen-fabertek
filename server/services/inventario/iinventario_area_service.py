@@ -2,6 +2,10 @@ from abc import ABC, abstractmethod
 
 class IInventarioAreaService(ABC):
     @abstractmethod
+    def obtener_inventarios(self):
+        pass
+
+    @abstractmethod
     def obtener_inventario_por_area(self, area_id):
         pass
 

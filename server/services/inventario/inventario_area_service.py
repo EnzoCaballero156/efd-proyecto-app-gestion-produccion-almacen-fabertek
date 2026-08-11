@@ -5,6 +5,9 @@ class InventarioAreaService(IInventarioAreaService):
     def __init__(self, inventario_area_repository: IInventarioAreaRepository):
         self.inventario_area_repository = inventario_area_repository
 
+    def obtener_inventarios(self):
+        return self.inventario_area_repository.get_all()
+
     def obtener_inventario_por_area(self, area_id):
         return self.inventario_area_repository.get_by_area_id(area_id)
 
