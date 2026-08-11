@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import httpClient from "../../httpClient";
+import { jwtDecode } from 'jwt-decode'
 
 const Login = () => {
     const navigate = useNavigate();
@@ -16,8 +17,14 @@ const Login = () => {
                 email,
                 password,
             });
-            const data = response.data
-            if (data.id === "admin") {
+
+            const token = response.data.token
+            if (!token) return
+            
+            localStorage.setItem("token", token)
+            const decoded = jwtDecode(token)
+
+            if (decoded.sub === "admin") {
                 window.location.href = '/admin/dashboard'
                 return;
             }

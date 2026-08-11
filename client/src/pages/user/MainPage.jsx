@@ -8,7 +8,11 @@ const MainPage = () => {
 
     useEffect(() => {
         const fetchData = async () => {
-            const response = await httpClient.get(`http://localhost:5000/api/inventario/area/${user.area.id}`)
+            const response = await httpClient.get(`http://localhost:5000/api/inventario/area/${user.area.id}`, { 
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem("token")}`
+                }
+            })
             setInventario(response.data)
         }
         fetchData()
@@ -25,12 +29,12 @@ const MainPage = () => {
                 {user && user.area.nombre === "Almacén" ? (
                     <a href="/registrar-material">Registrar material</a>
                 ) : (
-                    <button>Actualizar estado</button>
+                    <a href="/actualizar-estado">Actualizar estado</a>
                 )}
                 {user && user.area.nombre !== "Despacho" && (
                     <a href="/enviar-material">Enviar al siguiente proceso</a>
                 )}
-                <button>Consultar historial</button>
+                <a href="/consultar-historial">Consultar historial</a>
             </div>
             <div className="inventario">
                 <h1>Inventario</h1>

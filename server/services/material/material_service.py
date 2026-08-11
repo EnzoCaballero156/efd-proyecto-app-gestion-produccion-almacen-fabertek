@@ -49,6 +49,8 @@ class MaterialService(IMaterialService):
             inventario_actual = self.inventario_area_repository.get_by_area_id_and_material_id(area_actual.id, material_a_enviar.id)
             inventario_siguiente = self.inventario_area_repository.get_by_area_id_and_material_id(area_siguiente.id, material_a_enviar.id)
 
+            print(area_actual.nombre)
+            print(area_siguiente.nombre)
             if inventario_actual.cantidad < cantidad: 
                 return None
             
@@ -65,6 +67,7 @@ class MaterialService(IMaterialService):
             return inventario_actual
         except Exception as e:
             db.session.rollback()
+            print(f"falló: {e}")
             return None
 
     def actualizar_estado_material(self, area_id, material_id, estado):

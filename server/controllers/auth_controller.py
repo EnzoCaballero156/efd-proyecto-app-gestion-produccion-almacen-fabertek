@@ -43,10 +43,9 @@ def get_current_session():
 
 @auth_bp.post('/login')
 def iniciar_sesion():
-    email = request.json['email']
-    password = request.json['password']
-
-    print(email, password)
+    data = request.get_json()
+    email = data.get('email')
+    password = data.get('password')
 
     if auth_service.es_admin(email, password):
         access_token = create_access_token(identity="admin")
@@ -60,6 +59,6 @@ def iniciar_sesion():
     if not bcrypt.check_password_hash(usuario.password, password):
         return jsonify({"error": "No autorizado."}), 401
 
-    access_token = create_access_token(identity=str(usuario.id))
+    access_token = create_access_token(identity=usuario.id)
 
     return jsonify({"token": access_token})

@@ -18,6 +18,9 @@ class EntradaSalidaMaterialService(IEntradaSalidaMaterialService):
         self.area_repository = area_repository
         self.material_repository = material_repository
 
+    def obtener_historial_por_area_id(self, area_id):
+        return self.entrada_salida_material_repository.get_by_area_id(area_id)
+
     def registrar_historial(self, area_id, material_id):
         try:
             area = self.area_repository.get_by_id(area_id)

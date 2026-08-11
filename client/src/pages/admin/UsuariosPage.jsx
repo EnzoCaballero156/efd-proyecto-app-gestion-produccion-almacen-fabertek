@@ -10,17 +10,17 @@ const UsuariosPage = () => {
     const [password, setPassword] = useState("")
     const [area, setArea] = useState("Almacén")
 
-    useEffect(() => {
+    const cargarUsuarios = async () => {
         try {
-            const fetchData = async () => {
-                const response = await httpClient.get('http://localhost:5000/api/empleado/')
-                setUsuarios(response.data)
-            }
-
-            fetchData()
+            const response = await httpClient.get('http://localhost:5000/api/empleado/')
+            setUsuarios(response.data)
         } catch (error) {
-            console.log("usuarios no cargasdos")
+            console.log(error)
         }
+    }
+
+    useEffect(() => {
+        cargarUsuarios()
     }, [])
 
     const registrar = async (e) => {
@@ -32,9 +32,13 @@ const UsuariosPage = () => {
                 email,
                 password,
                 area
+            }, 
+            {
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem("token")}`
+                }
             })
-            const nuevoUsuario = response.data
-            setUsuarios([...usuarios, nuevoUsuario])
+            if (response.status == 200) cargarUsuarios()
         } catch (error) {
             console.log("usuarios no cargasdos")
         }

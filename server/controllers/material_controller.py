@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, session
+from flask import Blueprint, request, jsonify
 
 from repositories.material.material_repository import MaterialRepository
 from repositories.entrada_salida_material.entrada_salida_material_repository import EntradaSalidaMaterialRepository
@@ -70,7 +70,7 @@ def enviar_material():
     data = request.get_json()
     area_actual_id = data.get('areaActualID')
     material_id = data.get('materialID')
-    cantidad = data.get('cantidad')
+    cantidad = int(data.get('cantidad'))
 
     if not area_actual_id or not material_id or not cantidad:
         return jsonify({"error": "No autorizado."}), 401
@@ -80,7 +80,7 @@ def enviar_material():
 
     if not material_service.material_existe_por_id(material_id):
         return jsonify({"error": "Material no encontrado."}), 404
-
+    
     area_actual = area_service.obtener_area_por_id(area_actual_id)
 
     destinos = {
@@ -93,9 +93,11 @@ def enviar_material():
     area_destino = area_service.obtener_area_por_nombre(destinos[area_actual.nombre])
     inventario_actual = material_service.enviar_material(area_actual_id, area_destino.id, material_id, cantidad)
 
+    print(inventario_actual)
     if not inventario_actual:
         return jsonify({"error": "No se pudo realizar la operación."}), 401
-    
+
+    print(area_actual_id, area_destino.id, material_id)
     entrada_salida_material_service.actualizar_historial(area_actual_id, area_destino.id, material_id)
 
     return jsonify({
@@ -104,7 +106,7 @@ def enviar_material():
         "cantidadActual": inventario_actual.cantidad,
     })
 
-@material_bp.put('/actualizar-estado/<int:material_id>')
+@material_bp.put('/actualizar-estado/<material_id>')
 @jwt_required()
 def actualizar_estado_material(material_id):
     area_id = request.json['areaID']

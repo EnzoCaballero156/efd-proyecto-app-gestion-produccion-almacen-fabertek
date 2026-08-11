@@ -8,7 +8,7 @@ const UserLayout = () => {
     
     const logOut = async () => {
         try {
-            await httpClient.post('http://localhost:5000/api/auth/logout')
+            localStorage.removeItem("token")
             window.location.href = '/'
         } catch (error) {
             console.log("No se pudo cerrar sesión.")

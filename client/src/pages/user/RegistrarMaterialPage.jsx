@@ -16,9 +16,13 @@ const RegistrarMaterialPage = () => {
                 tipoMaterial: tipoMaterial,
                 cantidad: cantidad,
                 estado: "En espera"
+            }, {
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem("token")}`
+                }
             }) 
         } catch (error) {
-            console.log("error")
+            console.log(error)
         }
     }
 

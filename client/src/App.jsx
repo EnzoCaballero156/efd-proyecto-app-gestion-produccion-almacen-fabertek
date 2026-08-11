@@ -9,6 +9,9 @@ import UsuariosPage from "./pages/admin/UsuariosPage";
 import MainPage from "./pages/user/MainPage";
 import UserLayout from "./layouts/UserLayout";
 import RegistrarMaterialPage from "./pages/user/RegistrarMaterialPage";
+import EnviarMaterialPage from "./pages/user/EnviarMaterialPage";
+import ActualizarEstadoPage from "./pages/user/ActualizarEstadoPage";
+import ConsultarHistorialPage from "./pages/user/ConsultarHistorialPage";
 
 const App = () => {
   const { user, setUser } = useSession()
@@ -16,11 +19,20 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<ProtectedRoute permiso={user?.id !== "admin"} redirect="/"/>}>
+        <Route element={<ProtectedRoute permiso={user !== null && user.id !== "admin"} redirect="/"/>}>
           <Route element={<UserLayout/>}>
             <Route path="/home" element={<MainPage />} />
             <Route element={<ProtectedRoute permiso={user?.id !== "admin" && user?.area.nombre === "Almacén"} redirect="/home"/>}>
               <Route path="/registrar-material" element={<RegistrarMaterialPage/>}/>
+            </Route>
+            <Route element={<ProtectedRoute permiso={user?.id !== "admin" && user?.area.nombre !== "Despacho"} redirect="/home"/>}>
+              <Route path="/enviar-material" element={<EnviarMaterialPage/>}/>
+            </Route>
+            <Route element={<ProtectedRoute permiso={user?.id !== "admin"} redirect="/home"/>}>
+              <Route path="/actualizar-estado" element={<ActualizarEstadoPage/>}/>
+            </Route>
+            <Route element={<ProtectedRoute permiso={user?.id !== "admin"} redirect="/home"/>}>
+              <Route path="/consultar-historial" element={<ConsultarHistorialPage/>}/>
             </Route>
           </Route>
         </Route>

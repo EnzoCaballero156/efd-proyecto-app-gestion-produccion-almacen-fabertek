@@ -15,7 +15,7 @@ inventario_area_service = InventarioAreaService(inventario_area_repository)
 
 inventario_bp = Blueprint('inventario_bp', __name__)
 
-@inventario_bp.get('/area/<int:area_id>')
+@inventario_bp.get('/area/<area_id>')
 @jwt_required()
 def obtener_inventario_por_area_id(area_id):
     if not area_id:
@@ -23,6 +23,7 @@ def obtener_inventario_por_area_id(area_id):
     inventario = inventario_area_service.obtener_inventario_por_area(area_id)
 
     return jsonify([{
+        "id": registro.material.id,
         "tipoMaterial": registro.material.tipo,
         "estado": registro.estado,
         "cantidad": registro.cantidad
