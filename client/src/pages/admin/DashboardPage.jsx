@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react"
 import Navbar from "../../components/Navbar.jsx"
 import ResumenGeneralCard from "../../components/ResumenGeneralCard.jsx"
+import ResumenAreaCard from "../../components/ResumenAreaCard.jsx"
 import httpClient from "../../httpClient.js"
+import GraficoCircular from "../../components/GraficoCircular.jsx"
+import GraficoBarras from "../../components/GraficoBarras.jsx"
 
 const DashboardPage = () => {
     const [materiales, setMateriales] = useState([])
     const [inventarios, setInventarios] = useState([])
 
-    const cargarMateriales = () => {
+    const cargarMateriales = async () => {
         try {
             const response = await httpClient.get('http://localhost:5000/api/material/')
             setMateriales(response.data)
@@ -16,7 +19,7 @@ const DashboardPage = () => {
         }
     }
 
-    const cargarInventarios = () => {
+    const cargarInventarios = async () => {
         try {
             const response = await httpClient.get('http://localhost:5000/api/inventario/')
             setInventarios(response.data)
@@ -26,6 +29,8 @@ const DashboardPage = () => {
     }
 
     useEffect(() => {
+        cargarMateriales()
+        cargarInventarios()
     }, [])
 
     return (
@@ -35,21 +40,68 @@ const DashboardPage = () => {
             <hr />
             <div className="container">
                 <ResumenGeneralCard 
+                    titulo="Metal procesado (u)" 
+                    data={inventarios.reduce((acumulador, inventario) => {
+                        return acumulador + inventario.cantidad
+                    }, 0)}
+                />
+                <ResumenGeneralCard 
                     titulo="Órdenes en proceso" 
-                    data={materiales.length}
+                    data={inventarios.filter(registro => registro.estado === "En producción").length}
                 />
                 <ResumenGeneralCard 
-                    titulo="Metal procesado (kg)" 
-                    data={materiales.length}
+                    titulo="Órdenes en espera" 
+                    data={inventarios.filter(registro => registro.estado === "En espera").length}
                 />
                 <ResumenGeneralCard 
-                    titulo="Observaciones" 
-                    data={materiales.length}
+                    titulo="Órdenes producidos" 
+                    data={inventarios.filter(registro => registro.estado === "Producido").length}
                 />
-                <ResumenGeneralCard 
-                    titulo="Reducción de tiempo" 
-                    data={materiales.length}
+            </div>
+
+            <p>Resumen por área</p>
+            <div className="container">
+                <ResumenAreaCard 
+                    nombreArea="Almacén"
+                    subtitulo="Stock total (u)"
+                    data={inventarios.filter(registro => registro.area === "Almacén")
+                        .reduce((cantidad, registro) => {
+                            return cantidad + registro.cantidad
+                        }, 0)}
+                    cantidadMateriales={inventarios && inventarios.filter(registro => registro.area === "Almacén").length}
                 />
+                <ResumenAreaCard 
+                    nombreArea="Habilitado"
+                    subtitulo="En proceso"
+                    data={inventarios.filter(registro => registro.area === "Habilitado" && registro.estado === "En producción").length}
+                    cantidadMateriales={inventarios && inventarios.filter(registro => registro.area === "Habilitado").length}
+                />
+                <ResumenAreaCard 
+                    nombreArea="Producción"
+                    subtitulo="En proceso"
+                    data={inventarios.filter(registro => registro.area === "Producción" && registro.estado === "En producción").length}
+                    cantidadMateriales={inventarios && inventarios.filter(registro => registro.area === "Producción").length}
+                />
+                <ResumenAreaCard 
+                    nombreArea="Pintado"
+                    subtitulo="En proceso"
+                    data={inventarios.filter(registro => registro.area === "Pintado" && registro.estado === "En producción").length}
+                    cantidadMateriales={inventarios && inventarios.filter(registro => registro.area === "Pintado").length}
+                />
+                <ResumenAreaCard 
+                    nombreArea="Despacho"
+                    subtitulo="En proceso"
+                    data={inventarios.filter(registro => registro.area === "Despacho" && registro.estado === "En producción").length}
+                    cantidadMateriales={inventarios && inventarios.filter(registro => registro.area === "Despacho").length}
+                />
+            </div>
+            <div className="avance-ordenes">
+                <p>Avance de órdenes de trabajo</p>
+                <GraficoCircular data={inventarios} />
+            </div>
+            <div className="grafico-metal-procesado">
+                <p>Metal procesado por área (u)</p>
+                <GraficoBarras data={inventarios} />
             </div>
         </div>  
     )
