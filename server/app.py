@@ -4,7 +4,7 @@ from flask_cors import CORS
 from utils.builder import AppBuilder
 from utils.seed import seed_areas
 from utils.misc import db, bcrypt, jwt
-from config import ProductionConfig, DevelopmentConfig
+from config import ProductionConfig
 
 from controllers.auth_controller import auth_bp
 from controllers.gerente_controller import gerente_bp
@@ -22,7 +22,7 @@ app = (
         .create_app(file=__name__)
             .set_static_folder("../client/dist")
             .set_static_url_path("/")
-        .configure(object=DevelopmentConfig)
+        .configure(object=ProductionConfig)
         .register_bp(auth_bp, url_prefix='/api/auth')
         .register_bp(gerente_bp, url_prefix='/api/gerente')
         .register_bp(empleado_bp, url_prefix='/api/empleado')
