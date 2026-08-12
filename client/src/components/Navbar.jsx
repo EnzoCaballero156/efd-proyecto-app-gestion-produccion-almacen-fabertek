@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom"
 import httpClient from "../httpClient"
 import { useEffect, useState } from "react"
+import { FaCog, FaHome, FaBoxes, FaUsers, FaUser, FaSignOutAlt } from 'react-icons/fa'
+import './styles/Navbar.css'
 
 const Navbar = () => {
     const navigate = useNavigate()
@@ -31,19 +33,59 @@ const Navbar = () => {
     }
 
     return (
-        <nav className="navbar">
-            <h1>Fabertek</h1>
-            <a href="/admin/dashboard">Dashboard</a>
-            <p>Áreas</p>
-            {areas && areas.length > 0 && areas.map(area => (
-                <a href={`/admin/area/${area.id}`}>{area.nombre}</a>
-            ))}
-            <a href="/admin/usuarios">Usuarios</a>
-            <a href="/admin/perfil">Perfil</a>
-            <button onClick={logOut}>
-                Cerrar sesión
-            </button>
-        </nav>
+        <aside className="sidebar">
+            <div className="sidebar-brand">
+                <FaCog className="brand-icon" />
+                <h2>METALMECÁNICA</h2>
+            </div>
+            <nav className="sidebar-nav">
+                <ul>
+                <li>
+                    <a href="/admin/dashboard" className="nav-item active">
+                    <FaHome className="nav-icon" />
+                    <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li className="nav-group">
+                    <div className="nav-item">
+                    <FaBoxes className="nav-icon" />
+                    <span>Áreas</span>
+                    </div>
+                    {areas && areas.length > 0 && (
+                    <ul className="sub-menu">
+                        {areas.map((area) => (
+                        <li key={area.id}>
+                            <a href={`/admin/area/${area.id}`}>{area.nombre}</a>
+                        </li>
+                        ))}
+                    </ul>
+                    )}
+                </li>
+
+                <li>
+                    <a href="/admin/usuarios" className="nav-item">
+                    <FaUsers className="nav-icon" />
+                    <span>Usuarios</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/admin/perfil" className="nav-item">
+                    <FaUser className="nav-icon" />
+                    <span>Perfil</span>
+                    </a>
+                </li>
+                </ul>
+            </nav>
+
+            <div className="sidebar-footer">
+                <button onClick={logOut} className="btn-logout">
+                <FaSignOutAlt className="nav-icon" />
+                <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
     )
 }
 

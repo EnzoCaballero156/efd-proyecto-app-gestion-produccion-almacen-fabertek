@@ -14,6 +14,7 @@ import ActualizarEstadoPage from "./pages/user/ActualizarEstadoPage";
 import ConsultarHistorialPage from "./pages/user/ConsultarHistorialPage";
 import EditarUsuarioPage from "./pages/admin/EditarUsuarioPage";
 import PerfilPage from "./pages/admin/PerfilPage";
+import TerminosPage from "./pages/auth/TerminosPage";
 
 const App = () => {
   const { user, setUser } = useSession()
@@ -49,6 +50,7 @@ const App = () => {
           </Route>
         </Route>
         <Route path="/" element={<Login/>}/>
+        <Route path="/terminos" element={<TerminosPage/>}/>
       </Routes>
     </BrowserRouter>
   );

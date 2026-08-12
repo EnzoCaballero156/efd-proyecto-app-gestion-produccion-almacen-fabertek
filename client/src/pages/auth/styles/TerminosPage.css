@@ -1,0 +1,159 @@
+.terminos-page-container {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.btn-back {
+  align-self: center;
+  width: 100%;
+  max-width: 800px;
+  background: none;
+  border: none;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.btn-back:hover {
+  color: #2563eb;
+}
+
+.terminos-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 24px;
+  padding: 36px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.terminos-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-icon-badge {
+  width: 56px;
+  height: 56px;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.header-text p {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.divider {
+  height: 1px;
+  background-color: #f1f5f9;
+  margin: 28px 0;
+}
+
+.terminos-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.last-updated {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.term-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.term-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.term-icon {
+  color: #2563eb;
+  font-size: 1rem;
+}
+
+.term-title h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.term-block p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Pie */
+.terminos-footer {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.terminos-footer p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.btn-primary {
+  padding: 10px 22px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}

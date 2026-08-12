@@ -14,7 +14,7 @@
 
 .login-banner {
   flex: 1;
-  background-image: url('tu-imagen-metalmecanica.jpg'); /* Reemplazar con la ruta de tu imagen */
+  background-image: url('../../../img/foto-login.jpg'); /* Reemplazar con la ruta de tu imagen */
   background-size: cover;
   background-position: center;
   display: flex;

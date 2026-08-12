@@ -6,12 +6,11 @@
 }
 
 .dashboard-page {
+  margin-left: 260px;
   background-color: #f8fafc;
   padding: 32px;
   min-height: 100vh;
-  color: #1e293b;
 }
-
 .dashboard-page > h1 {
   font-size: 1.75rem;
   font-weight: 800;

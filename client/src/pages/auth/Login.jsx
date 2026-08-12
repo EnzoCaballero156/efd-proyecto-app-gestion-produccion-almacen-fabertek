@@ -84,7 +84,7 @@ const Login = () => {
                         onChange={e => setAceptaTerminos(e.target.checked)} 
                         required 
                     />
-                    <label htmlFor="terms">Acepto los <a href="/">Términos y Condiciones</a></label>
+                    <label htmlFor="terms">Acepto los <a href="/terminos">Términos y Condiciones</a></label>
                     </div>
 
                     <button type="submit" className="btn-submit" disabled={!aceptaTerminos}>

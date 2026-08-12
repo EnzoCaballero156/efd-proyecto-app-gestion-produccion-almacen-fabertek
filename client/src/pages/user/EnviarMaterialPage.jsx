@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react"
 import { useSession } from "../../context/SessionContext"
 import httpClient from "../../httpClient"
+import { FaPaperPlane, FaArrowLeft, FaCheckCircle, FaHandPointer } from "react-icons/fa"
+import "./styles/EnviarMaterialPage.css"
+import { useNavigate } from "react-router-dom"
 
 const EnviarMaterialPage = () => {
     const { user, setUser } = useSession()
+    const navigate = useNavigate()
     const [inventario, setInventario] = useState([])
     
     const cargarInventario = async () => {
@@ -40,31 +44,113 @@ const EnviarMaterialPage = () => {
     }
 
     return (
-        <div className="enviar-material">
-            <form onSubmit={enviarMaterial}>
-                <h1>Enviar material</h1>
-                <h2>{materialElegido ? `Tipo de material elegido: ${materialElegido.tipoMaterial}` : "Elige un material."}</h2>
-                <label>Cantidad</label>
-                <input type="number" value={cantidad} onChange={e => setCantidad(e.target.value)}/>
+        <div className="enviar-material-container">
+        <button className="btn-back" onClick={() => navigate('/home')}>
+            <FaArrowLeft />
+            <span>Volver al panel</span>
+        </button>
 
-                <button type="submit" disabled={materialElegido == null}>Enviar</button>
+        <div className="enviar-material-grid">
+            <div className="form-card-section">
+            <div className="form-header">
+                <div className="form-icon-badge">
+                <FaPaperPlane />
+                </div>
+                <h2>Enviar Material</h2>
+                <p>Selecciona un ítem de la tabla y define la cantidad a transferir</p>
+            </div>
+            <div className={`selected-material-banner ${materialElegido ? "active" : ""}`}>
+                {materialElegido ? (
+                <>
+                    <FaCheckCircle className="icon-check" />
+                    <div>
+                    <span className="banner-label">Material seleccionado:</span>
+                    <strong>{materialElegido.tipoMaterial}</strong>
+                    </div>
+                </>
+                ) : (
+                <>
+                    <FaHandPointer className="icon-pointer" />
+                    <span>Haz clic en una fila de la tabla para seleccionar un material.</span>
+                </>
+                )}
+            </div>
+
+            <form onSubmit={enviarMaterial} className="enviar-form">
+                <div className="form-group">
+                <label htmlFor="cantidad">Cantidad a enviar</label>
+                <input
+                    id="cantidad"
+                    type="number"
+                    min="1"
+                    max={materialElegido ? materialElegido.cantidad : undefined}
+                    placeholder={materialElegido ? `Máx. disponible: ${materialElegido.cantidad}` : "Ingresa la cantidad"}
+                    value={cantidad}
+                    onChange={e => setCantidad(e.target.value)}
+                    disabled={!materialElegido}
+                />
+                </div>
+
+                <button 
+                    type="submit" 
+                    className="btn-submit" 
+                    disabled={!materialElegido || !cantidad}
+                >
+                <FaPaperPlane />
+                <span>Enviar a Siguiente Proceso</span>
+                </button>
             </form>
-            <table>
-                <tr>
+            </div>
+
+            <div className="table-card-section">
+            <div className="table-header-info">
+                <h3>Inventario Disponible</h3>
+                <span>{inventario ? inventario.length : 0} ítems en total</span>
+            </div>
+
+            <div className="table-container">
+                <table>
+                <thead>
+                    <tr>
                     <th>Tipo de material</th>
                     <th>Estado</th>
-                    <th>Cantidad</th>
-                </tr>
-                {inventario && inventario.length > 0 && inventario.map(material => (
-                    <tr onClick={() => setMaterialElegido(material)}>
-                        <td>{material.tipoMaterial}</td>
-                        <td>{material.estado}</td>
-                        <td>{material.cantidad}</td>
+                    <th>Cantidad Disp.</th>
                     </tr>
-                ))}
-            </table>
+                </thead>
+                <tbody>
+                    {inventario && inventario.length > 0 ? (
+                    inventario.map((material, idx) => {
+                        const isSelected = materialElegido && materialElegido.id === material.id
+                        return (
+                        <tr 
+                            key={material.id || idx} 
+                            onClick={() => setMaterialElegido(material)}
+                            className={`selectable-row ${isSelected ? "selected-row" : ""}`}
+                        >
+                            <td><strong>{material.tipoMaterial}</strong></td>
+                            <td>
+                            <span className={`badge ${material.estado === 'En espera' ? 'badge-warning' : 'badge-success'}`}>
+                                {material.estado}
+                            </span>
+                            </td>
+                            <td>{material.cantidad}</td>
+                        </tr>
+                        )
+                    })
+                    ) : (
+                    <tr>
+                        <td colSpan="3" className="empty-table-cell">
+                        No hay materiales disponibles.
+                        </td>
+                    </tr>
+                    )}
+                </tbody>
+                </table>
+            </div>
+            </div>
         </div>
-    )
+        </div>
+  )
 }
 
 export default EnviarMaterialPage
