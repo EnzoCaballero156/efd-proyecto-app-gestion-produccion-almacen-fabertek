@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom"
 import httpClient from "../httpClient"
 import { useEffect, useState } from "react"
-import { FaCog, FaHome, FaBoxes, FaUsers, FaUser, FaSignOutAlt } from 'react-icons/fa'
+import { FaCog, FaHome, FaBoxes, FaUsers, FaUser, FaSignOutAlt, FaBell } from 'react-icons/fa'
 import './styles/Navbar.css'
 
 const Navbar = () => {
@@ -74,6 +74,12 @@ const Navbar = () => {
                     <a href="/admin/perfil" className="nav-item">
                     <FaUser className="nav-icon" />
                     <span>Perfil</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/alertas" className="nav-item">
+                    <FaBell className="nav-icon" />
+                    <span>Alertas</span>
                     </a>
                 </li>
                 </ul>

@@ -15,6 +15,7 @@ import ConsultarHistorialPage from "./pages/user/ConsultarHistorialPage";
 import EditarUsuarioPage from "./pages/admin/EditarUsuarioPage";
 import PerfilPage from "./pages/admin/PerfilPage";
 import TerminosPage from "./pages/auth/TerminosPage";
+import VerAlertasPage from "./pages/user/VerAlertasPage";
 
 const App = () => {
   const { user, setUser } = useSession()
@@ -37,6 +38,9 @@ const App = () => {
             <Route element={<ProtectedRoute permiso={user?.id !== "admin"} redirect="/home"/>}>
               <Route path="/consultar-historial" element={<ConsultarHistorialPage/>}/>
             </Route>
+            <Route element={<ProtectedRoute permiso={user?.id !== "admin"} redirect="/home"/>}>
+              <Route path="/alertas" element={<VerAlertasPage/>}/>
+            </Route>
           </Route>
         </Route>
         <Route element={<ProtectedRoute permiso={user?.id === "admin"} redirect="/"/>}>
@@ -47,6 +51,7 @@ const App = () => {
             <Route path="area/:id" element={<MainPage vistaAdmin={true} />} />
             <Route path="usuarios/editar/:id" element={<EditarUsuarioPage />} />
             <Route path="perfil" element={<PerfilPage />}/>
+            <Route path="alertas" element={<VerAlertasPage vistaAdmin={true} />}/>
           </Route>
         </Route>
         <Route path="/" element={<Login/>}/>

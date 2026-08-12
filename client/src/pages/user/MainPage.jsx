@@ -2,7 +2,8 @@ import { useEffect, useState } from "react"
 import httpClient from "../../httpClient"
 import { useSession } from "../../context/SessionContext"
 import { useParams } from "react-router-dom"
-import { FaHome, FaWrench, FaIndustry, FaPaintBrush, FaTruck } from "react-icons/fa"
+import { Link } from "react-router-dom"
+import { FaHome, FaWrench, FaIndustry, FaPaintBrush, FaTruck, FaBell } from "react-icons/fa"
 import './styles/MainPage.css'
 
 const MainPage = ({ vistaAdmin = false }) => {
@@ -11,6 +12,7 @@ const MainPage = ({ vistaAdmin = false }) => {
 
   const [nombreArea, setNombreArea] = useState("")
   const [inventario, setInventario] = useState([])
+  const [numAlertas, setNumAlertas] = useState(0)
 
   const cargarArea = async () => {
     try {
@@ -39,9 +41,19 @@ const MainPage = ({ vistaAdmin = false }) => {
     }
   }
 
+  const cargarNumAlertas = async () => {
+    try {
+      const response = await httpClient.get('/api/alerta/')
+      setNumAlertas(response.data ? response.data.length : 0)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   useEffect(() => {
     cargarArea()
     cargarInventario()
+    cargarNumAlertas()
   }, [id])
 
   const areaKey = nombreArea.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -112,6 +124,18 @@ const MainPage = ({ vistaAdmin = false }) => {
             )}
 
             <a href="/consultar-historial" className="btn-action btn-outline">Consultar historial</a>
+            
+            <Link to="/alertas" className="btn-action btn-warning btn-with-badge">
+              <div className="bell-container">
+                <FaBell />
+                {numAlertas > 0 && (
+                  <span className="notification-badge">
+                    {numAlertas > 99 ? "99+" : numAlertas}
+                  </span>
+                )}
+              </div>
+              <span>Ver Alertas</span>
+            </Link>
           </div>
         </div>
       )}
@@ -134,7 +158,7 @@ const MainPage = ({ vistaAdmin = false }) => {
                   <tr key={idx}>
                     <td><strong>{registro.tipoMaterial}</strong></td>
                     <td>
-                      <span className={`badge ${registro.estado === 'En espera' ? 'badge-warning' : 'badge-success'}`}>
+                      <span className={`badge ${registro.estado === 'En espera' || registro.estado === "En alerta" ? 'badge-warning' : 'badge-success'}`}>
                         {registro.estado}
                       </span>
                     </td>

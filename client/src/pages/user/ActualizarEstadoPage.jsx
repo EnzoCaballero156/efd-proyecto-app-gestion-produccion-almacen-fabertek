@@ -25,6 +25,7 @@ const ActualizarEstadoPage = () => {
     
     const [materialElegido, setMaterialElegido] = useState(null)
     const [nuevoEstado, setNuevoEstado] = useState("")
+    const [detalles, setDetalles] = useState("")
 
     const actualizarEstadoMaterial = async (e) => {
         e.preventDefault()
@@ -32,7 +33,8 @@ const ActualizarEstadoPage = () => {
         try {
             const response = await httpClient.put(`/api/material/actualizar-estado/${materialElegido.id}`, {
                 areaID: user.area.id,
-                estado: nuevoEstado
+                estado: nuevoEstado,
+                detalles: detalles
             }, {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem("token")}`
@@ -90,8 +92,20 @@ const ActualizarEstadoPage = () => {
               >
                 <option value="En espera">En espera</option>
                 <option value="En producción">En producción</option>
+                <option value="En alerta">En alerta</option>
                 <option value="Producido">Producido</option>
               </select>
+              {nuevoEstado === "En alerta" && (<>
+                <label htmlFor="detalles">Detalles</label>
+                <input
+                  id="detalles"
+                  type="text"
+                  placeholder={"Ingresa los detalles de la alerta..."}
+                  value={detalles}
+                  onChange={e => setDetalles(e.target.value)}
+                  disabled={!materialElegido}
+                />
+              </>)}
             </div>
 
             <button 

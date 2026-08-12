@@ -13,6 +13,7 @@ from controllers.material_controller import material_bp
 from controllers.inventario_controller import inventario_bp
 from controllers.historial_controller import historial_bp
 from controllers.area_controller import area_bp
+from controllers.alerta_controller import alerta_bp
 
 from waitress import serve
 import os
@@ -30,6 +31,7 @@ app = (
         .register_bp(inventario_bp, url_prefix='/api/inventario')
         .register_bp(historial_bp, url_prefix='/api/historial')
         .register_bp(area_bp, url_prefix="/api/area")
+        .register_bp(alerta_bp, url_prefix="/api/alerta")
         .build()
 )
 

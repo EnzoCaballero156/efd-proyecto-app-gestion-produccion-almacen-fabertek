@@ -10,6 +10,8 @@ class Area(db.Model):
     inventario = db.relationship("InventarioArea", back_populates="area", cascade="all, delete-orphan")
     historial = db.relationship("EntradaSalidaMaterial", back_populates="area", cascade="all, delete-orphan")
 
+    alertas = db.relationship("AlertaMaterialInventario", back_populates="area", cascade="all, delete-orphan")
+
     def __iter__(self):
         yield 'id', self.id,
         yield 'nombre', self.nombre

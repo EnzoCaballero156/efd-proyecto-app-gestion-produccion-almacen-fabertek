@@ -4,11 +4,14 @@ from repositories.material.material_repository import MaterialRepository
 from repositories.entrada_salida_material.entrada_salida_material_repository import EntradaSalidaMaterialRepository
 from repositories.inventario.inventario_area_repository import InventarioAreaRepository
 from repositories.area.area_repository import AreaRepository
+from repositories.alerta_material_inventario.alerta_material_inventario_repository import AlertaMaterialInventarioRepository
 
 from services.material.material_service import MaterialService
 from services.entrada_salida_material.entrada_salida_material_service import EntradaSalidaMaterialService
 from services.area.area_service import AreaService
 from services.inventario.inventario_area_service import InventarioAreaService
+
+from observers.alerta_material_inventario_observer import AlertaMaterialInventarioObserver
 
 from flask_jwt_extended import jwt_required
 
@@ -20,6 +23,12 @@ inventario_area_repository = InventarioAreaRepository()
 area_repository = AreaRepository()
 
 material_service = MaterialService(material_repository, inventario_area_repository, area_repository)
+
+alerta_material_inventario_repository = AlertaMaterialInventarioRepository()
+alerta_material_inventario_observer = AlertaMaterialInventarioObserver(alerta_material_inventario_repository)
+
+material_service.subscribe(alerta_material_inventario_observer)
+
 entrada_salida_material_service = EntradaSalidaMaterialService(
     entrada_salida_material_repository, area_repository, material_repository
 )
@@ -109,8 +118,10 @@ def enviar_material():
 @material_bp.put('/actualizar-estado/<material_id>')
 @jwt_required()
 def actualizar_estado_material(material_id):
-    area_id = request.json['areaID']
-    estado = request.json['estado']
+    data = request.get_json()
+    area_id = data.get("areaID")
+    estado = data.get("estado")
+    detalles = data.get("detalles")
 
     if not area_id or not material_id or not estado:
         return jsonify({"error": "No autorizado."}), 401
@@ -118,7 +129,7 @@ def actualizar_estado_material(material_id):
     if not inventario_area_service.registro_existe_por_area_y_material(area_id, material_id):
         return jsonify({"error": "No se puede realizar la operación."})
 
-    inventario_actualizado = material_service.actualizar_estado_material(area_id, material_id, estado)
+    inventario_actualizado = material_service.actualizar_estado_material(area_id, material_id, estado, detalles)
 
     return jsonify({
         "nuevoEstado": inventario_actualizado.estado

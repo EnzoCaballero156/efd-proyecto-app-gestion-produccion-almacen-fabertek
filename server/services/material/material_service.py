@@ -1,4 +1,5 @@
 from .imaterial_service import IMaterialService
+from observers.observable import Observable
 
 from repositories.material.imaterial_repository import IMaterialRepository
 from repositories.inventario.iinventario_area_repository import IInventarioAreaRepository
@@ -9,12 +10,13 @@ from entities.inventario_area import InventarioArea
 
 from utils.misc import db
 
-class MaterialService(IMaterialService):
+class MaterialService(IMaterialService, Observable):
     def __init__(
             self, material_repository: IMaterialRepository, 
             inventario_area_repository: IInventarioAreaRepository,
             area_repository: IAreaRepository
             ):
+        super().__init__()
         self.material_repository = material_repository
         self.inventario_area_repository = inventario_area_repository
         self.area_repository = area_repository
@@ -70,12 +72,18 @@ class MaterialService(IMaterialService):
             print(f"falló: {e}")
             return None
 
-    def actualizar_estado_material(self, area_id, material_id, estado):
+    def actualizar_estado_material(self, area_id, material_id, estado, detalles):
         try:
             inventario = self.inventario_area_repository.get_by_area_id_and_material_id(area_id, material_id)
             inventario.estado = estado
             self.inventario_area_repository.save(inventario)
             db.session.commit()
+            self.notify({
+                "area_id": area_id,
+                "material_id": material_id,
+                "estado": estado,
+                "detalles": detalles
+            })
             return inventario
         except Exception as e:
             db.session.rollback()

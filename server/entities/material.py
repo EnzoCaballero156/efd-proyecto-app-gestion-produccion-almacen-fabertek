@@ -8,3 +8,4 @@ class Material(db.Model):
 
     inventarios = db.relationship("InventarioArea", back_populates="material", cascade="all, delete-orphan")
     historial = db.relationship("EntradaSalidaMaterial", back_populates="material", cascade="all, delete-orphan")
+    alertas = db.relationship("AlertaMaterialInventario", back_populates="material", cascade="all, delete-orphan")

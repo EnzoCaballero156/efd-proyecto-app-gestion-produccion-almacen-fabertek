@@ -246,3 +246,16 @@ td {
   color: #94a3b8;
   font-weight: 600;
 }
+
+.btn-action.btn-warning {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-action.btn-warning:hover {
+  background-color: #d97706;
+}
