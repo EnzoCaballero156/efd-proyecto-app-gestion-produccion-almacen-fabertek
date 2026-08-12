@@ -7,5 +7,5 @@ class IEmpleadoRepository(IRepository):
         pass
     
     @abstractmethod
-    def get_by_email(self, email):
+    def get_by_username(self, username):
         pass

@@ -6,7 +6,7 @@ const UsuariosPage = () => {
 
     const [nombre, setNombre] = useState("")
     const [apellido, setApellido] = useState("")
-    const [email, setEmail] = useState("")
+    const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
     const [area, setArea] = useState("Almacén")
 
@@ -29,7 +29,7 @@ const UsuariosPage = () => {
             const response = await httpClient.post("http://localhost:5000/api/gerente/registrar-empleado", {
                 nombre,
                 apellido,
-                email,
+                username,
                 password,
                 area
             }, 
@@ -40,7 +40,21 @@ const UsuariosPage = () => {
             })
             if (response.status == 200) cargarUsuarios()
         } catch (error) {
-            console.log("usuarios no cargasdos")
+            console.log(error)
+        }
+    }
+
+    const eliminar = async (id) => {
+        try {
+            const response = await httpClient.delete(`http://localhost:5000/api/gerente/empleado/eliminar/${id}`,
+            {
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem("token")}`
+                }
+            })
+            if (response.status == 200) cargarUsuarios()
+        } catch (error) {
+            console.log(error)
         }
     }
 
@@ -51,9 +65,11 @@ const UsuariosPage = () => {
                     <div className="usuario-card" key={usuario.id}>
                         <h1>{usuario.nombre}</h1>
                         <h2>{usuario.apellido}</h2>
-                        <p>Email: {usuario.email}</p>
+                        <p>Nombre de usuario: {usuario.username}</p>
                         <p>Contraseña: {usuario.password}</p>
                         <p>Area: {usuario.area.nombre}</p>
+                        <a href={`/admin/usuarios/editar/${usuario.id}`}>Editar</a>
+                        <a onClick={() => eliminar(usuario.id)}>Eliminar</a>
                     </div>
                 )) : (
                     <h1>No hay usuarios registrados.</h1>
@@ -66,8 +82,8 @@ const UsuariosPage = () => {
                     <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} required/>
                     <label>Apellido</label>
                     <input type="text" value={apellido} onChange={e => setApellido(e.target.value)} required/>
-                    <label>Email</label>
-                    <input type="text" value={email} onChange={e => setEmail(e.target.value)} required/>
+                    <label>Nombre de usuario</label>
+                    <input type="text" value={username} onChange={e => setUsername(e.target.value)} required/>
                     <label>Contraseña</label>
                     <input type="text" value={password} onChange={e => setPassword(e.target.value)} required/>
                     <label>Área</label>

@@ -13,6 +13,7 @@ from controllers.empleado_controller import empleado_bp
 from controllers.material_controller import material_bp
 from controllers.inventario_controller import inventario_bp
 from controllers.historial_controller import historial_bp
+from controllers.area_controller import area_bp
 
 app = (
     AppBuilder()
@@ -24,6 +25,7 @@ app = (
         .register_bp(material_bp, url_prefix='/api/material')
         .register_bp(inventario_bp, url_prefix='/api/inventario')
         .register_bp(historial_bp, url_prefix='/api/historial')
+        .register_bp(area_bp, url_prefix="/api/area")
         .build()
 )
 

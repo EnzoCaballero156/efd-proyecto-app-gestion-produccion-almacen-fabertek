@@ -10,10 +10,10 @@ class GerenteService(IGerenteService):
         self.empleado_repository = empleado_repository
         self.area_repository = area_repository
 
-    def registrar_empleado(self, nombre, apellido, email, password, area):
+    def registrar_empleado(self, nombre, apellido, username, password, area):
         try:
             area_a_asignar = self.area_repository.get_by_nombre(area)
-            nuevo_empleado = Empleado(nombre=nombre, apellido=apellido, email=email, password=password)
+            nuevo_empleado = Empleado(nombre=nombre, apellido=apellido, username=username, password=password)
             nuevo_empleado.detalle = EmpleadoDetalle(area=area_a_asignar)
             self.empleado_repository.save(nuevo_empleado)
             db.session.commit()

@@ -13,8 +13,8 @@ class EmpleadoRepository(IEmpleadoRepository):
         data = EmpleadoDetalle.query.filter_by(area_id=area_id).first()
         return data.empleado if data else None
 
-    def get_by_email(self, email):
-        return Empleado.query.filter_by(email=email).first()
+    def get_by_username(self, username):
+        return Empleado.query.filter_by(username=username).first()
 
     def delete(self, data):
         db.session.delete(data)

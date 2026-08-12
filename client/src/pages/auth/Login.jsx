@@ -6,7 +6,7 @@ import { jwtDecode } from 'jwt-decode'
 const Login = () => {
     const navigate = useNavigate();
 
-    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [aceptaTerminos, setAceptaTerminos] = useState(false)
 
@@ -14,7 +14,7 @@ const Login = () => {
         e.preventDefault();
         try {
             const response = await httpClient.post("http://localhost:5000/api/auth/login", {
-                email,
+                username,
                 password,
             });
 
@@ -42,8 +42,8 @@ const Login = () => {
             <h2>Bienvenido</h2>
             <h1>Inicia sesión</h1>
             <form onSubmit={autenticar}>
-                <label>Email</label>
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
+                <label>Username</label>
+                <input type="username" value={username} onChange={e => setUsername(e.target.value)} required />
                 <label>Contraseña</label>
                 <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
                 <div className="terminos-y-condiciones">

@@ -12,6 +12,8 @@ import RegistrarMaterialPage from "./pages/user/RegistrarMaterialPage";
 import EnviarMaterialPage from "./pages/user/EnviarMaterialPage";
 import ActualizarEstadoPage from "./pages/user/ActualizarEstadoPage";
 import ConsultarHistorialPage from "./pages/user/ConsultarHistorialPage";
+import EditarUsuarioPage from "./pages/admin/EditarUsuarioPage";
+import PerfilPage from "./pages/admin/PerfilPage";
 
 const App = () => {
   const { user, setUser } = useSession()
@@ -41,6 +43,9 @@ const App = () => {
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} /> 
             <Route path="usuarios" element={<UsuariosPage />} />
+            <Route path="area/:id" element={<MainPage vistaAdmin={true} />} />
+            <Route path="usuarios/editar/:id" element={<EditarUsuarioPage />} />
+            <Route path="perfil" element={<PerfilPage />}/>
           </Route>
         </Route>
         <Route path="/" element={<Login/>}/>

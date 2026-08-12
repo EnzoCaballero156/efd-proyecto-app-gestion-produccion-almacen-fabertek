@@ -19,7 +19,7 @@ def get_current_session():
     if user_id == "admin":
         return jsonify({
             "id": "admin",
-            "email": "admin@admin.xyz"
+            "username": "AdminFabertek"
         })
 
     if user_id is None:
@@ -34,7 +34,7 @@ def get_current_session():
         'id': user.id,
         'nombre': user.nombre,
         'apellido': user.apellido,
-        'email': user.email,
+        'username': user.username,
         'area': {
             'id': user.detalle.area.id,
             'nombre': user.detalle.area.nombre
@@ -44,17 +44,17 @@ def get_current_session():
 @auth_bp.post('/login')
 def iniciar_sesion():
     data = request.get_json()
-    email = data.get('email')
+    username = data.get('username')
     password = data.get('password')
 
-    if auth_service.es_admin(email, password):
+    if auth_service.es_admin(username, password):
         access_token = create_access_token(identity="admin")
         return jsonify({"token": access_token})
 
-    if not empleado_service.empleado_existe_por_email(email):
+    if not empleado_service.empleado_existe_por_username(username):
         return jsonify({"error": "No autorizado."}), 401
 
-    usuario = auth_service.iniciar_sesion(email)
+    usuario = auth_service.iniciar_sesion(username)
 
     if not bcrypt.check_password_hash(usuario.password, password):
         return jsonify({"error": "No autorizado."}), 401

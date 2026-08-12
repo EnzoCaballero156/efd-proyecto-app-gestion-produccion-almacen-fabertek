@@ -46,12 +46,12 @@ const DashboardPage = () => {
                     }, 0)}
                 />
                 <ResumenGeneralCard 
-                    titulo="Órdenes en proceso" 
-                    data={inventarios.filter(registro => registro.estado === "En producción").length}
-                />
-                <ResumenGeneralCard 
                     titulo="Órdenes en espera" 
                     data={inventarios.filter(registro => registro.estado === "En espera").length}
+                />
+                <ResumenGeneralCard 
+                    titulo="Órdenes en proceso" 
+                    data={inventarios.filter(registro => registro.estado === "En producción").length}
                 />
                 <ResumenGeneralCard 
                     titulo="Órdenes producidos" 

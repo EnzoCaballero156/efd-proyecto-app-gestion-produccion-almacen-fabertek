@@ -27,7 +27,6 @@ export const SessionProvider = ({ children }) => {
                 console.log("Sesión expirada.")
                 localStorage.removeItem("token")
                 window.location.href = '/'
-                
             } finally {
                 setCargando(false)
                 console.log(user)

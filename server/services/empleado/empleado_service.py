@@ -17,8 +17,8 @@ class EmpleadoService(IEmpleadoService):
     def empleado_existe_por_id(self, id):
         return self.empleado_repository.get_by_id(id) is not None
     
-    def empleado_existe_por_email(self, email):
-        return self.empleado_repository.get_by_email(email) is not None
+    def empleado_existe_por_username(self, username):
+        return self.empleado_repository.get_by_username(username) is not None
 
     def empleado_existe_por_area_id(self, area_id):
         return self.empleado_repository.get_by_area_id(area_id) is not None

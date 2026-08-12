@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 class IGerenteService(ABC):
     @abstractmethod
-    def registrar_empleado(self, nombre, apellido, email, password, area):
+    def registrar_empleado(self, nombre, apellido, username, password, area):
         pass
 
     @abstractmethod
