@@ -17,7 +17,7 @@ export const SessionProvider = ({ children }) => {
                 return
             }
             try {
-                const response = await httpClient.get("http://localhost:5000/api/auth/@me", {
+                const response = await httpClient.get("/api/auth/@me", {
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem("token")}`
                     }

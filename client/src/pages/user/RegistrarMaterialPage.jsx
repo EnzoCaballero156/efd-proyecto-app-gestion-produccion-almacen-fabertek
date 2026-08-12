@@ -27,7 +27,7 @@ const RegistrarMaterialPage = () => {
 
     try {
       await httpClient.post(
-        'http://localhost:5000/api/material/registrar',
+        '/api/material/registrar',
         {
           areaID: user.area.id,
           tipoMaterial: tipoMaterial,

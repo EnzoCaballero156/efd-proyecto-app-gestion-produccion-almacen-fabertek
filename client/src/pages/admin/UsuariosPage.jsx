@@ -15,7 +15,7 @@ const UsuariosPage = () => {
 
     const cargarUsuarios = async () => {
         try {
-            const response = await httpClient.get('http://localhost:5000/api/empleado/')
+            const response = await httpClient.get('/api/empleado/')
             setUsuarios(response.data)
         } catch (error) {
             console.log(error)
@@ -29,7 +29,7 @@ const UsuariosPage = () => {
     const registrar = async (e) => {
         e.preventDefault()
         try {
-            const response = await httpClient.post("http://localhost:5000/api/gerente/registrar-empleado", {
+            const response = await httpClient.post("/api/gerente/registrar-empleado", {
                 nombre,
                 apellido,
                 username,
@@ -49,7 +49,7 @@ const UsuariosPage = () => {
 
     const eliminar = async (id) => {
         try {
-            const response = await httpClient.delete(`http://localhost:5000/api/gerente/empleado/eliminar/${id}`,
+            const response = await httpClient.delete(`/api/gerente/empleado/eliminar/${id}`,
             {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem("token")}`

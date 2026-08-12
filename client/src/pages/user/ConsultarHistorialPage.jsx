@@ -11,7 +11,7 @@ const ConsultarHistorialPage = () => {
     const [historial, setHistorial] = useState([])
 
     const cargarHistorial = async () => {
-        const response = await httpClient.get(`http://localhost:5000/api/historial/area/${user.area.id}`, {
+        const response = await httpClient.get(`/api/historial/area/${user.area.id}`, {
             headers: {
                 "Authorization": `Bearer ${localStorage.getItem("token")}`
             }

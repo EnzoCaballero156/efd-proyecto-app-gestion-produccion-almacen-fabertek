@@ -12,7 +12,7 @@ const Navbar = () => {
         const fetchData = async () => {
             try {
                 console.log("no pasa todavía")
-                const response = await httpClient.get("http://localhost:5000/api/area/")
+                const response = await httpClient.get("/api/area/")
                 console.log("pasooo")
                 console.log(response.data)
                 setAreas(response.data)

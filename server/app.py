@@ -1,11 +1,10 @@
+from flask import send_from_directory
 from flask_session import Session
 from flask_cors import CORS
-
 from utils.builder import AppBuilder
 from utils.seed import seed_areas
 from utils.misc import db, bcrypt, jwt
-
-from config import DevelopmentConfig
+from config import ProductionConfig, DevelopmentConfig
 
 from controllers.auth_controller import auth_bp
 from controllers.gerente_controller import gerente_bp
@@ -15,9 +14,14 @@ from controllers.inventario_controller import inventario_bp
 from controllers.historial_controller import historial_bp
 from controllers.area_controller import area_bp
 
+from waitress import serve
+import os
+
 app = (
     AppBuilder()
         .create_app(file=__name__)
+            .set_static_folder("../client/dist")
+            .set_static_url_path("/")
         .configure(object=DevelopmentConfig)
         .register_bp(auth_bp, url_prefix='/api/auth')
         .register_bp(gerente_bp, url_prefix='/api/gerente')
@@ -35,9 +39,22 @@ bcrypt.init_app(app)
 db.init_app(app)
 jwt.init_app(app)
 
+# ruta pagina principal
+@app.route("/")
+def index():
+    return send_from_directory(app.static_folder, "index.html")
+
+@app.route("/<path:path>")
+def soporte(path):
+    # verificar si archivos fisicos existen en dist
+    if os.path.exists(os.path.join(app.static_folder, path)):
+        return send_from_directory(app.static_folder, path)
+    return send_from_directory(app.static_folder, "index.html")
+
+
 with app.app_context():
     db.create_all()
     seed_areas()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    serve(app, host='0.0.0.0', port=5000)

@@ -13,7 +13,7 @@ const DashboardPage = () => {
 
     const cargarMateriales = async () => {
         try {
-            const response = await httpClient.get('http://localhost:5000/api/material/')
+            const response = await httpClient.get('/api/material/')
             setMateriales(response.data)
         } catch (error) {
             console.log(error)
@@ -22,7 +22,7 @@ const DashboardPage = () => {
 
     const cargarInventarios = async () => {
         try {
-            const response = await httpClient.get('http://localhost:5000/api/inventario/')
+            const response = await httpClient.get('/api/inventario/')
             setInventarios(response.data)
         } catch (error) {
             console.log(error)

@@ -1,5 +1,5 @@
 import React from "react"
-import { useSession } from "../../context/SessionContext" // O ajusta según la ruta de tu contexto
+import { useSession } from "../../context/SessionContext"
 import { FaUserShield, FaBuilding, FaEnvelope, FaKey, FaSignOutAlt, FaIndustry, FaCheckCircle } from "react-icons/fa"
 import "./styles/PerfilPage.css"
 
@@ -32,7 +32,6 @@ const PerfilPage = () => {
           </div>
         </div>
 
-        {/* Detalles del Perfil / Empresa */}
         <div className="perfil-details-grid">
           <div className="detail-item">
             <div className="detail-icon blue">
@@ -50,7 +49,7 @@ const PerfilPage = () => {
             </div>
             <div className="detail-text">
               <span className="label">Área / Rol</span>
-              <span className="value">Gerencia & Administración</span>
+              <span className="value">Gerencia y Administración</span>
             </div>
           </div>
 
@@ -70,7 +69,7 @@ const PerfilPage = () => {
             </div>
             <div className="detail-text">
               <span className="label">Estado de la cuenta</span>
-              <span className="value active">Activa (Superusuario)</span>
+              <span className="value active">Activa</span>
             </div>
           </div>
         </div>

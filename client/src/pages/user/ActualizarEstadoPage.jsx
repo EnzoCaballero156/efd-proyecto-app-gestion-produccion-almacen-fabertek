@@ -11,7 +11,7 @@ const ActualizarEstadoPage = () => {
     const [inventario, setInventario] = useState([])
     
     const cargarInventario = async () => {
-        const response = await httpClient.get(`http://localhost:5000/api/inventario/area/${user.area.id}`, {
+        const response = await httpClient.get(`/api/inventario/area/${user.area.id}`, {
             headers: {
                 "Authorization": `Bearer ${localStorage.getItem("token")}`
             }
@@ -30,7 +30,7 @@ const ActualizarEstadoPage = () => {
         e.preventDefault()
         console.log(nuevoEstado)
         try {
-            const response = await httpClient.put(`http://localhost:5000/api/material/actualizar-estado/${materialElegido.id}`, {
+            const response = await httpClient.put(`/api/material/actualizar-estado/${materialElegido.id}`, {
                 areaID: user.area.id,
                 estado: nuevoEstado
             }, {

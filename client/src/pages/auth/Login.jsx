@@ -14,7 +14,7 @@ const Login = () => {
     const autenticar = async (e) => {
         e.preventDefault();
         try {
-            const response = await httpClient.post("http://localhost:5000/api/auth/login", {
+            const response = await httpClient.post("/api/auth/login", {
                 username,
                 password,
             });

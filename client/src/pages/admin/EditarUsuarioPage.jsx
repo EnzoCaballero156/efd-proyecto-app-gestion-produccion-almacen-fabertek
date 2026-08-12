@@ -15,7 +15,7 @@ const EditarUsuarioPage = () => {
 
     const cargarUsuario = async () => {
         try {
-            const response = await httpClient.get(`http://localhost:5000/api/empleado/id/${id}`)
+            const response = await httpClient.get(`/api/empleado/id/${id}`)
             const data = response.data
             setNombre(data.nombre)
             setApellido(data.apellido)
@@ -31,7 +31,7 @@ const EditarUsuarioPage = () => {
     const guardarCambios = async (e) => {
         e.preventDefault()
         try {
-            const response = await httpClient.put(`http://localhost:5000/api/gerente/empleado/editar/${id}`, {
+            const response = await httpClient.put(`/api/gerente/empleado/editar/${id}`, {
                 nombre,
                 apellido,
                 password: contraseña
@@ -113,7 +113,7 @@ const EditarUsuarioPage = () => {
           </div>
 
           <div className="form-actions">
-            <button type="button" className="btn-cancel" onClick={() => navigate(-1)}>
+            <button type="button" className="btn-cancel" onClick={() => navigate('/home')}>
               Cancelar
             </button>
             <button type="submit" className="btn-submit">

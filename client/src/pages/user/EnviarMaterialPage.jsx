@@ -11,7 +11,7 @@ const EnviarMaterialPage = () => {
     const [inventario, setInventario] = useState([])
     
     const cargarInventario = async () => {
-        const response = await httpClient.get(`http://localhost:5000/api/inventario/area/${user.area.id}`, {
+        const response = await httpClient.get(`/api/inventario/area/${user.area.id}`, {
             headers: {
                 "Authorization": `Bearer ${localStorage.getItem("token")}`
             }
@@ -28,7 +28,7 @@ const EnviarMaterialPage = () => {
     const enviarMaterial = async (e) => {
         e.preventDefault()
         try {
-            const response = await httpClient.post('http://localhost:5000/api/material/enviar/siguiente-proceso', {
+            const response = await httpClient.post('/api/material/enviar/siguiente-proceso', {
                 areaActualID: user.area.id,
                 materialID: materialElegido.id,
                 cantidad: cantidad
