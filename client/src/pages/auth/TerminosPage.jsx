@@ -8,7 +8,7 @@ const TerminosPage = () => {
 
   return (
     <div className="terminos-page-container">
-      <button className="btn-back" onClick={() => navigate("/login")}>
+      <button className="btn-back" onClick={() => navigate("/")}>
         <FaArrowLeft />
         <span>Volver al Login</span>
       </button>
