@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f3f4f6;
+}
+
+.login-banner {
+  flex: 1;
+  background-image: url('tu-imagen-metalmecanica.jpg'); /* Reemplazar con la ruta de tu imagen */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  position: relative;
+}
+
+.brand-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  padding: 24px 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.brand-card h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.brand-card p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.login-form-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: #eef2f6;
+}
+
+.auth-card {
+  background-color: #ffffff;
+  padding: 48px 40px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #9ca3af;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.avatar-icon svg {
+  width: 54px;
+  height: 54px;
+}
+
+.auth-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.auth-card h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 32px;
+}
+
+.auth-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: #1f2937;
+}
+
+.input-group input::placeholder {
+  color: #9ca3af;
+}
+
+.input-group input:focus {
+  border-color: #5b21b6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+}
+
+.terminos-y-condiciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: #374151;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.terminos-y-condiciones input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #5b21b6;
+  cursor: pointer;
+}
+
+.terminos-y-condiciones a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.terminos-y-condiciones a:hover {
+  text-decoration: underline;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background-color: #5200e2; /* Color morado exacto */
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: #4300b8;
+}
+
+.btn-submit:disabled {
+  background-color: #a78bfa;
+  cursor: not-allowed;
+}
+
+@media (max-width: 868px) {
+  .login-container {
+    flex-direction: column;
+  }
+  
+  .login-banner {
+    min-height: 250px;
+    padding: 20px;
+  }
+
+  .brand-card h1 {
+    font-size: 2rem;
+  }
+}

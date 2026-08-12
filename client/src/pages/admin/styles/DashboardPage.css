@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+.dashboard-page {
+  background-color: #f8fafc;
+  padding: 32px;
+  min-height: 100vh;
+  color: #1e293b;
+}
+
+.dashboard-page > h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.dashboard-page > p {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.dashboard-page hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.dashboard-page > p:not(:first-of-type) {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 28px 0 16px 0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.resumen-general-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.resumen-general-card p:first-child {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.resumen-general-card h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.resumen-general-card p:last-child {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.resumen-area {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.resumen-area h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resumen-area p:nth-child(2) {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.resumen-area p:nth-child(3) {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.resumen-area p:nth-child(4) {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: auto;
+}
+
+.resumen-area:has(h1:contains('Almacén')),
+.resumen-area h1:has(+ p + p) { color: #2563eb; }
+
+.resumen-area-almacen h1 { color: #2563eb; }
+.resumen-area-habilitado h1 { color: #16a34a; }
+.resumen-area-produccion h1 { color: #ea580c; }
+.resumen-area-pintado h1 { color: #9333ea; }
+.resumen-area-despacho h1 { color: #0d9488; }
+
+.dashboard-page > div:not(.container) {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  margin-bottom: 24px;
+}
+
+.avance-ordenes p,
+.grafico-metal-procesado p {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-charts-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+  }
+}

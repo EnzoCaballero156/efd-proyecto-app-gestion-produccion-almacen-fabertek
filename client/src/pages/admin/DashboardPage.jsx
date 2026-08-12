@@ -5,6 +5,7 @@ import ResumenAreaCard from "../../components/ResumenAreaCard.jsx"
 import httpClient from "../../httpClient.js"
 import GraficoCircular from "../../components/GraficoCircular.jsx"
 import GraficoBarras from "../../components/GraficoBarras.jsx"
+import './styles/DashboardPage.css'
 
 const DashboardPage = () => {
     const [materiales, setMateriales] = useState([])
