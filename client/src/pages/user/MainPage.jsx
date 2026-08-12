@@ -73,8 +73,10 @@ const MainPage = ({ vistaAdmin = false }) => {
 
       <div className="area-cards-grid">
         <div className="metric-card">
-          <span className="metric-title">Stock total (kg)</span>
-          <span className="metric-value">12,450</span>
+          <span className="metric-title">Stock total (u)</span>
+          <span className="metric-value">{inventario.reduce((acumulador, registro) => {
+            return acumulador + registro.cantidad
+          }, 0)}</span>
         </div>
         <div className="metric-card">
           <span className="metric-title">Materiales</span>
