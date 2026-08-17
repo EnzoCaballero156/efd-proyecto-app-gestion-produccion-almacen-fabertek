@@ -23,17 +23,6 @@ const ConsultarHistorialPage = () => {
         cargarHistorial()
     }, [])
 
-    const formatearFecha = (fecha) => {
-        if (!fecha) return <span className="text-pending">En proceso</span>
-        return new Date(fecha).toLocaleDateString("es-ES", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-        })
-    }
-
     return (
         <div className="historial-container">
         <button className="btn-back" onClick={() => navigate(-1)}>
@@ -75,8 +64,8 @@ const ConsultarHistorialPage = () => {
                         <td>
                         <strong className="material-title">{material.tipoMaterial}</strong>
                         </td>
-                        <td>{formatearFecha(material.entrada)}</td>
-                        <td>{formatearFecha(material.salida)}</td>
+                        <td>{material.entrada}</td>
+                        <td>{material.salida}</td>
                     </tr>
                     ))
                 ) : (
